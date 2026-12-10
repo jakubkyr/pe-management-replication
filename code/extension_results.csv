@@ -1,0 +1,10 @@
+"","gap","se","p","ci_low","ci_high","N"
+"A1 Pooled OLS, re-interviewed firms",0.096,0.055,0.083,-0.013,0.204,6747
+"A2 Firm FE, re-interviewed firms",-0.02,0.082,0.806,-0.181,0.141,6747
+"A3a Firm FE, switches into PE only",-0.095,0.098,0.332,-0.286,0.096,6654
+"A3b Firm FE, switches out of PE only",0.144,0.152,0.344,-0.154,0.441,6539
+"B0 Baseline (all firms)",0.11,0.036,0.002,0.04,0.181,15038
+"B1 Developed countries",0.102,0.039,0.01,0.025,0.179,8889
+"B2 Developing countries",0.139,0.089,0.118,-0.036,0.314,6149
+"B3 Without firm controls",0.157,0.038,0,0.082,0.232,15038
+"B4 Waves 2013-2014 only",0.142,0.061,0.02,0.022,0.261,4811
