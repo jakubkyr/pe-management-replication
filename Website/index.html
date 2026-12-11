@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private equity and management</title>
+<meta name="claude:search" content="An interactive explainer of the study 'Do Private Equity Owned Firms Have Better Management Practices?' and its replication. Readers toggle ownership groups on a score distribution chart, compare raw and adjusted averages, filter a forest plot of estimates, browse results tables and a country slider, and answer three exam-style quiz questions. Minimal white, black and navy layout like a financial news brief; quiz questions expand to reveal choices and answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research brief for a general audience, calm and exact
+   IDEA a printed policy brief, cut into flat colour blocks like a medicine box label
+   PICTURE the score distribution of PE firms vs everyone else, then a dumbbell of averages and a forest plot of the PE gap
+   COLOUR white ground, near-black ink, muted navy for private equity, bronze as second accent, greys for other owners
+   TYPE Schibsted Grotesk 800 for titles, 400/500 for text
+   LAYOUT laptop: title and summary block across, key figures row, then chart with controls at side; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#111418,#eceff3);--mute:light-dark(#5a6068,#a2a9b3);--line:light-dark(#e2e5e9,#272d35);--pe:light-dark(#1f3a5f,#8db0dc);--alt2:light-dark(#9a7438,#c9a46a);--soft:light-dark(#f5f6f8,#171b21);--grey:light-dark(#9aa1aa,#69717c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;gap:4px 20px;overflow-x:auto;padding:0 max(5vw,16px);white-space:nowrap}
+nav a{color:inherit;text-decoration:none;font-weight:500;font-size:15px;padding:12px 0;flex:none;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--bg);border-top:6px solid var(--ink)}
+.src{font-size:14px;color:var(--mute);margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px;max-width:none}
+.hero h1{max-width:26ch}
+.verdict{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;margin-top:22px;align-items:start}
+.k{display:block;font-size:14px;font-weight:700;color:var(--pe);margin-bottom:6px}
+.big{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.2;letter-spacing:-.01em;margin-bottom:10px}
+.ans1 p:last-child{color:var(--mute);margin:0}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--ink)}
+.figs div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.figs strong{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:var(--pe)}
+.figs span{font-size:14px;color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:30px;padding-top:18px;border-top:1px solid var(--ink)}
+.sum b{display:block;font-size:15px;font-weight:800;margin-bottom:6px}
+.sum p{margin:0;font-size:15px;color:var(--ink)}
+.sum ul{margin:0;padding-left:1.1em;font-size:15px}
+.sum li{margin-bottom:4px}
+.sum li::marker{color:var(--pe)}
+.two{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:var(--soft);padding:18px 20px;border:1px solid var(--line)}
+.panel h3{margin-bottom:10px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--mute)}
+svg .lab{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,label.ck:focus-within,input:focus-visible{outline:3px solid var(--pe);outline-offset:2px}
+label.ck{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;font-size:15px}
+label.ck input{width:18px;height:18px;accent-color:var(--pe)}
+.sw{width:22px;height:4px;border-radius:2px;flex:none}
+.note{font-size:14px;color:var(--mute)}
+.tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);padding:8px 10px;font-size:14px;line-height:1.4;max-width:260px;opacity:0;transition:opacity .1s}
+.tip b{font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{border-bottom:2px solid var(--ink);font-weight:700;vertical-align:bottom}
+td.num{font-variant-numeric:tabular-nums}
+tr.pe td{background:color-mix(in srgb,var(--pe) 14%,transparent);font-weight:700}
+.sel{background:color-mix(in srgb,var(--pe) 10%,transparent)}
+.sig{color:var(--pe);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--pe);height:44px}
+.q{border-top:2px solid var(--ink)}
+.qh{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:18px 0;cursor:pointer;font-weight:800;font-size:19px;line-height:1.3}
+.qh:focus-visible{outline:3px solid var(--pe);outline-offset:2px}
+.qh .pm{font-size:14px;font-weight:500;color:var(--pe);white-space:nowrap}
+.qb{display:none;padding-bottom:24px}
+.q.open .qb{display:grid}
+.q:not(.open) .qb{display:none}
+.ev{display:none}.ev.show{display:block}
+.q .opts{display:grid;gap:8px;margin:12px 0}
+.opt{font:inherit;text-align:left;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--pe);background:color-mix(in srgb,var(--pe) 16%,transparent)}
+.opt.no{border-color:#d4405a;background:color-mix(in srgb,#d4405a 12%,transparent)}
+.ans{display:none;background:var(--soft);padding:14px 16px;border-left:4px solid var(--pe)}
+.ans.show{display:block}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.mini .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.mini .bar{height:18px;background:var(--grey);border-radius:0 3px 3px 0}
+.mini .bar.pe{background:var(--pe)}
+.mini .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer a{color:inherit}
+.alt{background:var(--soft)}
+@media(max-width:860px){.two,.qgrid{grid-template-columns:minmax(0,1fr)}.sum,.verdict{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.fig{min-height:300px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#summary">Summary</a><a href="#scores">Who manages best?</a><a href="#cause">Cause or selection?</a><a href="#tables">Results tables</a><a href="#countries">Countries</a><a href="#quiz">Test yourself</a></div></nav>
+
+<header class="hero band" id="summary"><div class="wrap">
+<p class="src">Bloom, Sadun &amp; Van Reenen &middot; American Economic Review: Papers &amp; Proceedings, 2015</p>
+<h1>Do private equity owned firms have better management practices?</h1>
+<div class="verdict">
+<div class="ans1"><span class="k">The paper's answer</span><p class="big">Yes. PE-owned firms are typically well managed.</p><p>They beat family, founder and government-owned firms, and match only listed companies and family firms run by outside CEOs.</p></div>
+<div class="figs">
+<div><strong>+0.11</strong><span>PE lead over all other similar firms, in standard deviations (our replication)</span></div>
+<div><strong>15,038</strong><span>manager interviews, 34 countries, 2002&ndash;2014</span></div>
+<div><strong>&minus;0.02</strong><span>lead when the same firm is followed over time (our extension)</span></div>
+</div>
+</div>
+<div class="sum">
+<div><b>How they tested it</b><p>Interviewers scored 18 everyday practices (monitoring, targets, incentives) from 1 to 5 in mid-sized factories, without knowing the firm's performance and without managers knowing they were scored. PE firms are then compared with firms of the same country, industry, size and age.</p></div>
+<div><b>What they found</b><p>The lead holds in rich and emerging economies. It is largest in monitoring and lean operations, smaller in pay and promotion, and PE plant managers get more say over sales and new products.</p></div>
+<div><b>Key takeaways</b><ul><li>PE ownership goes hand in hand with better management.</li><li>The data cannot tell whether PE improves firms or buys good ones.</li><li>Our test on re-interviewed firms finds no gain after a PE purchase, pointing to selection.</li></ul></div>
+</div>
+</div></header>
+
+<section class="band" id="scores"><div class="wrap">
+<h2>PE firms sit near the top of the management ladder</h2>
+<p>Each curve shows how management scores are spread out within one ownership group. A curve further to the right means more firms in that group are well managed. Tick groups on and off, switch region, and hover over the chart to read the values.</p>
+<div class="two">
+<div>
+<div class="ctl" id="regionCtl" role="group" aria-label="Region">
+<button class="chip" data-r="all" aria-pressed="true">All 34 countries</button>
+<button class="chip" data-r="developed" aria-pressed="false">Rich countries</button>
+<button class="chip" data-r="developing" aria-pressed="false">Emerging countries</button>
+</div>
+<div class="fig" id="densFig" style="min-height:440px"><svg id="dens" role="img" aria-label="Distribution of management scores by ownership group"></svg></div>
+<p class="note">Smoothed distribution of the 1 to 5 management score (higher = better). Replicates Figure 1 of the paper.</p>
+</div>
+<div class="panel">
+<h3>Ownership groups</h3>
+<div id="groupList"></div>
+<h3 style="margin-top:16px">Selected groups at a glance</h3>
+<div class="scroll"><table id="statTab"><thead><tr><th>Group</th><th>Firms</th><th>Average</th><th>Above 3</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+
+<h2 style="margin-top:48px">Part of the PE lead comes from <em>where</em> PE firms operate</h2>
+<p>PE firms cluster in countries like the US and UK and in industries where management is better everywhere. The black dot is the plain average; the blue-ringed dot is the average after removing country and industry differences. Hover over a row for the numbers.</p>
+<div class="ctl" id="sortCtl" role="group" aria-label="Sort order">
+<button class="chip" data-s="raw" aria-pressed="true">Sort by plain average</button>
+<button class="chip" data-s="adj" aria-pressed="false">Sort by adjusted average</button>
+</div>
+<div class="fig" id="dumbFig" style="min-height:400px"><svg id="dumb" role="img" aria-label="Average management score by ownership, raw and adjusted"></svg></div>
+<p class="note">Replicates Figure 2 of the paper. After adjusting, PE (2.96) drops below dispersed shareholders (3.05) and family firms with an outside CEO (3.01).</p>
+</div></section>
+
+<section class="band alt" id="cause"><div class="wrap">
+<h2>Does PE make firms better, or does it pick firms that are already good?</h2>
+<div class="two">
+<div>
+<p>Comparing PE firms with other firms cannot tell us which way it goes. Our extension uses the 3,079 firms interviewed more than once. Of these, 124 changed owner type: 82 were bought by PE, 42 were sold by PE. If PE improves management, a firm's score should rise after PE buys it. Each dot is one estimate of the PE gap; the line shows its 95% confidence range. A line crossing zero means we cannot rule out "no difference".</p>
+<div class="ctl" id="forestCtl" role="group" aria-label="Which estimates">
+<button class="chip" data-f="all" aria-pressed="true">All estimates</button>
+<button class="chip" data-f="B" aria-pressed="false">Checks on the paper's result</button>
+<button class="chip" data-f="A" aria-pressed="false">Same firm over time</button>
+</div>
+<div class="fig" id="forFig" style="min-height:420px"><svg id="forest" role="img" aria-label="Estimated PE management gap with confidence intervals"></svg></div>
+</div>
+<div class="panel">
+<h3>How to read this</h3>
+<p><b>Comparing different firms</b> (top rows): PE firms score 0.10 to 0.16 standard deviations higher, and the result holds in rich countries, recent survey years and without size controls.</p>
+<p><b>Following the same firm</b> (bottom rows): once each firm is compared only with itself, the gap is about zero (&minus;0.02). Firms bought by PE do not get better; firms sold by PE do not get worse in a way we can detect.</p>
+<p style="margin:0"><b>Caveat:</b> only 124 firms switch, so these estimates are imprecise, and survey noise in the ownership answer pushes them toward zero. The honest reading is that selection explains much of the gap, not that PE never helps.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tables"><div class="wrap">
+<h2>Results tables</h2>
+<div class="two">
+<div>
+<h3>Management score of each owner type compared with PE firms</h3>
+<p class="note" style="margin-bottom:8px">Difference in standard deviations; negative = worse managed than PE. Pick how much we control for.</p>
+<div class="ctl" id="colCtl" role="group" aria-label="Controls">
+<button class="chip" data-c="0" aria-pressed="false">No controls</button>
+<button class="chip" data-c="1" aria-pressed="false">+ country &amp; industry</button>
+<button class="chip" data-c="2" aria-pressed="true">+ firm size, age, survey</button>
+</div>
+<div class="scroll"><table id="t2"><thead><tr><th>Owner type</th><th>No controls</th><th>+ country &amp; industry</th><th>+ firm &amp; survey</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Standard errors in brackets, clustered by firm. <span class="sig">Bold blue</span> = statistically clear at the 5% level. 15,038 interviews. Replicates Table 2 of the paper.</p>
+</div>
+<div>
+<h3>Where does the PE advantage show up?</h3>
+<p class="note" style="margin-bottom:8px">PE gap by area of management, with all controls.</p>
+<div class="scroll"><table id="t3"><thead><tr><th>Area</th><th>Paper</th><th>Std. error</th><th>Our replication</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Paper values from Table 3 (all controls, clustered by firm; operations to incentives 15,038 interviews, decentralisation 11,598). <span class="sig">Bold blue</span> = significant at 5%. Our replication differs by at most 0.004. Decentralisation = how much the plant manager decides alone.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="countries"><div class="wrap">
+<h2>PE firms are concentrated in a few rich countries</h2>
+<div class="two">
+<div class="scroll"><table id="ctab"><thead><tr><th>Country</th><th>PE firms</th><th>All firms</th><th>PE average</th><th>Others average</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
+<div class="panel">
+<h3>Filter countries</h3>
+<label for="minPe">Show countries with at least <b id="minPeV">10</b> PE interviews</label>
+<input type="range" id="minPe" min="1" max="60" value="10">
+<p id="cSum" class="note"></p>
+<p class="note" style="margin:0">Plain averages, no controls. Countries with only a handful of PE firms give very noisy differences, which is why the slider matters.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>Test yourself: three exam-style questions</h2>
+<div id="qs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Source: Bloom, N., Sadun, R. and Van Reenen, J. (2015), "Do Private Equity Owned Firms Have Better Management Practices?", <a href="https://doi.org/10.1257/aer.p20151000">AER: Papers &amp; Proceedings 105(5): 442&ndash;446</a>. Data: authors' replication package, <a href="https://doi.org/10.3886/E113354V1">openICPSR 113354</a> (CC BY 4.0). Estimates computed from petopost.dta with our replication script (ps3_analysis.R).</p>
+<p style="margin:0">Built with AI assistance for the Empirical Methods problem set 4, University of Zurich, autumn 2026.</p>
+</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const D={"grid":[1.0,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.95,3.0,3.05,3.1,3.15,3.2,3.25,3.3,3.35,3.4,3.45,3.5,3.55,3.6,3.65,3.7,3.75,3.8,3.85,3.9,3.95,4.0,4.05,4.1,4.15,4.2,4.25,4.3,4.35,4.4,4.45,4.5,4.55,4.6,4.65,4.7,4.75,4.8,4.85,4.9,4.95,5.0],"regions":{"all":{"dens":{"Dispersed Shareholders":[0.0014,0.0024,0.0036,0.005,0.0069,0.0094,0.0123,0.0155,0.0188,0.0228,0.0276,0.0329,0.038,0.0424,0.0466,0.0512,0.0573,0.0658,0.077,0.0905,0.1054,0.121,0.1378,0.1574,0.1813,0.2099,0.2409,0.2713,0.2984,0.3221,0.3446,0.3686,0.3947,0.4204,0.4432,0.4632,0.4835,0.5067,0.5322,0.5572,0.5792,0.5972,0.6114,0.6224,0.6298,0.6323,0.6287,0.6181,0.6003,0.577,0.5513,0.5265,0.5036,0.4816,0.4591,0.4351,0.4089,0.3804,0.3501,0.3189,0.2878,0.2584,0.2321,0.2095,0.1901,0.1724,0.1551,0.1379,0.1211,0.1053,0.0907,0.0772,0.0646,0.0529,0.0423,0.033,0.025,0.0181,0.0122,0.0075,0.004],"Founder":[0.0139,0.0205,0.0286,0.0385,0.051,0.0666,0.0853,0.1069,0.1304,0.1544,0.1771,0.1975,0.2165,0.2363,0.2596,0.2886,0.3232,0.3614,0.3992,0.4331,0.4611,0.4834,0.502,0.5201,0.5404,0.5642,0.5899,0.6139,0.6333,0.6466,0.6535,0.6537,0.647,0.6345,0.6183,0.6006,0.5818,0.5606,0.5357,0.5071,0.4765,0.4461,0.4166,0.3867,0.3554,0.323,0.2909,0.2606,0.2327,0.2073,0.1849,0.1651,0.1476,0.1313,0.116,0.1016,0.0887,0.0774,0.0676,0.0589,0.0512,0.0447,0.0392,0.0339,0.0284,0.0229,0.018,0.0144,0.0119,0.0102,0.0089,0.0078,0.0066,0.0052,0.0037,0.0023,0.0012,0.0005,0.0002,0.0001,0.0],"Private Individuals":[0.0066,0.01,0.0139,0.0181,0.0229,0.0285,0.0355,0.0444,0.0548,0.0666,0.0794,0.0934,0.1091,0.1265,0.145,0.1641,0.1833,0.203,0.2244,0.2483,0.2751,0.3034,0.3313,0.3569,0.3811,0.407,0.4376,0.4727,0.5084,0.5394,0.5618,0.5753,0.5822,0.5863,0.5906,0.5957,0.6005,0.6035,0.6034,0.5994,0.5905,0.5762,0.5572,0.5357,0.5138,0.4925,0.471,0.4481,0.4224,0.394,0.3639,0.3337,0.3049,0.2782,0.2537,0.2305,0.2076,0.1848,0.1623,0.1414,0.1228,0.106,0.09,0.0742,0.0592,0.0462,0.0362,0.0296,0.0257,0.0234,0.0217,0.02,0.018,0.0158,0.0134,0.0111,0.009,0.0069,0.005,0.0033,0.0019],"Family owned, external CEO":[0.0011,0.0023,0.0044,0.0075,0.0115,0.0161,0.0205,0.0241,0.0269,0.0291,0.0316,0.0352,0.0411,0.0497,0.0616,0.0768,0.0947,0.114,0.1331,0.1506,0.1659,0.1795,0.1928,0.2073,0.2242,0.2444,0.2679,0.2945,0.3241,0.357,0.3939,0.4354,0.4806,0.5273,0.5715,0.6089,0.6364,0.6535,0.6624,0.6661,0.6673,0.6664,0.6621,0.6528,0.6379,0.6186,0.5968,0.574,0.5502,0.5243,0.4953,0.4631,0.4289,0.3941,0.3599,0.3269,0.2955,0.2654,0.237,0.2106,0.1871,0.1671,0.1503,0.1359,0.1224,0.1087,0.0945,0.0803,0.0669,0.0548,0.0444,0.0358,0.0286,0.0224,0.017,0.0122,0.0081,0.005,0.0027,0.0014,0.0006],"Family owned, family CEO":[0.0146,0.0217,0.0292,0.0366,0.0436,0.0504,0.0576,0.0658,0.0761,0.0898,0.1086,0.1332,0.1629,0.1951,0.2267,0.2551,0.2792,0.2996,0.3181,0.3373,0.3588,0.3822,0.4053,0.426,0.4447,0.4641,0.4862,0.5108,0.5355,0.5583,0.578,0.5939,0.6052,0.6116,0.6141,0.6144,0.6126,0.6067,0.5948,0.577,0.5558,0.5336,0.5109,0.4864,0.4583,0.4258,0.3896,0.352,0.3154,0.2824,0.2541,0.2309,0.2125,0.1978,0.1849,0.1717,0.1566,0.1398,0.1225,0.1062,0.0917,0.0788,0.067,0.0562,0.0463,0.0373,0.0293,0.0223,0.0166,0.0126,0.01,0.0086,0.0078,0.0072,0.0065,0.0056,0.0044,0.0031,0.002,0.0011,0.0005],"Managers":[0.0067,0.0101,0.0145,0.0201,0.0268,0.0346,0.0433,0.0526,0.0622,0.0717,0.0811,0.0904,0.0999,0.1099,0.1208,0.1328,0.1464,0.1615,0.1782,0.1968,0.2175,0.2405,0.2659,0.2933,0.3221,0.3515,0.3804,0.4083,0.4345,0.4588,0.481,0.5006,0.5172,0.5305,0.5401,0.5464,0.5499,0.5515,0.5517,0.5508,0.549,0.5458,0.5408,0.5335,0.5236,0.5111,0.4963,0.4796,0.4612,0.4412,0.4193,0.3955,0.3698,0.3427,0.3153,0.2887,0.2641,0.2421,0.2227,0.2053,0.1891,0.1735,0.1583,0.1435,0.1293,0.1161,0.1039,0.0924,0.0813,0.0704,0.0595,0.0487,0.0383,0.0289,0.0207,0.0141,0.0091,0.0056,0.0032,0.0017,0.0009],"Private Equity":[0.0004,0.001,0.0019,0.0035,0.0057,0.0087,0.0124,0.0169,0.0224,0.0294,0.038,0.0478,0.0578,0.0669,0.0739,0.0789,0.0823,0.0853,0.0886,0.093,0.0988,0.1066,0.1174,0.1321,0.1517,0.1762,0.2057,0.2395,0.2767,0.3161,0.356,0.3943,0.4288,0.4583,0.4833,0.5063,0.5309,0.56,0.5945,0.6321,0.6677,0.6953,0.7099,0.7096,0.6956,0.672,0.6436,0.6141,0.5857,0.5588,0.5329,0.5074,0.4825,0.4589,0.4371,0.4168,0.3965,0.374,0.3472,0.3157,0.281,0.2457,0.2122,0.1821,0.1554,0.1312,0.1085,0.0869,0.0666,0.0483,0.0331,0.0212,0.0126,0.007,0.0036,0.0017,0.0007,0.0003,0.0001,0.0,0.0],"Government":[0.005,0.0086,0.0135,0.0197,0.0269,0.0349,0.0435,0.053,0.0641,0.0779,0.095,0.1154,0.138,0.1609,0.1824,0.2012,0.2175,0.2329,0.2496,0.2692,0.2927,0.3195,0.3486,0.3791,0.4101,0.4416,0.4738,0.5068,0.541,0.5762,0.612,0.6477,0.6814,0.7109,0.7334,0.7462,0.7476,0.7374,0.7164,0.6863,0.6495,0.608,0.5636,0.5174,0.4708,0.4252,0.3823,0.3434,0.3093,0.2798,0.2537,0.2297,0.2064,0.1832,0.1601,0.1378,0.1175,0.1001,0.0859,0.0746,0.0652,0.0567,0.0483,0.0398,0.0315,0.0238,0.0172,0.0119,0.008,0.0056,0.0045,0.0045,0.0053,0.0064,0.0076,0.0083,0.0083,0.0076,0.0063,0.0048,0.0033],"All except PE":[0.0067,0.0109,0.0157,0.0208,0.0267,0.0338,0.0421,0.0514,0.0615,0.0727,0.0849,0.0988,0.1147,0.1323,0.1507,0.1692,0.1884,0.209,0.2308,0.2526,0.2739,0.2947,0.3148,0.3336,0.3532,0.3776,0.408,0.4407,0.4702,0.4941,0.5139,0.5312,0.5455,0.5556,0.5618,0.5668,0.5724,0.5766,0.5768,0.5725,0.5654,0.5564,0.5459,0.5338,0.5189,0.4999,0.4768,0.4511,0.4236,0.3945,0.3658,0.3398,0.3167,0.2949,0.2733,0.252,0.2311,0.2106,0.1904,0.1709,0.1523,0.1346,0.1182,0.1032,0.0896,0.0772,0.0666,0.0578,0.0505,0.0443,0.0385,0.033,0.0277,0.0227,0.0181,0.0141,0.0105,0.0074,0.0047,0.0026,0.0012]},"stats":{"Dispersed Shareholders":{"n":4076,"mean":3.197,"median":3.222,"share_above3":0.613},"Founder":{"n":3239,"mean":2.554,"median":2.556,"share_above3":0.212},"Private Individuals":{"n":2541,"mean":2.829,"median":2.833,"share_above3":0.377},"Family owned, external CEO":{"n":700,"mean":3.047,"median":3.056,"share_above3":0.52},"Family owned, family CEO":{"n":2539,"mean":2.694,"median":2.667,"share_above3":0.3},"Managers":{"n":283,"mean":2.946,"median":2.944,"share_above3":0.449},"Private Equity":{"n":465,"mean":3.134,"median":3.167,"share_above3":0.602},"Government":{"n":293,"mean":2.719,"median":2.722,"share_above3":0.27},"All except PE":{"n":14573,"mean":2.865,"median":2.861,"share_above3":0.404}}},"developed":{"dens":{"Dispersed Shareholders":[0.0019,0.0031,0.0044,0.0059,0.0076,0.0099,0.0124,0.0149,0.0174,0.0201,0.0234,0.027,0.0299,0.0322,0.0344,0.0377,0.0433,0.0516,0.0621,0.0741,0.0868,0.0998,0.113,0.1273,0.1444,0.1656,0.1908,0.218,0.2443,0.2681,0.29,0.312,0.3354,0.3598,0.3846,0.4107,0.4402,0.4737,0.5084,0.5403,0.5669,0.5886,0.6075,0.6243,0.6383,0.6476,0.6508,0.6475,0.638,0.6236,0.6058,0.5853,0.5622,0.5364,0.5091,0.4817,0.4538,0.4242,0.3918,0.3574,0.3227,0.2897,0.2603,0.2352,0.2141,0.1954,0.1776,0.1592,0.1405,0.1221,0.1051,0.0896,0.0754,0.0624,0.0507,0.0403,0.0313,0.0232,0.0161,0.0102,0.0057],"Founder":[0.0058,0.01,0.0159,0.0238,0.034,0.0464,0.061,0.0773,0.0944,0.1111,0.1262,0.139,0.1492,0.1575,0.1655,0.1756,0.19,0.2097,0.2341,0.2607,0.2863,0.3088,0.328,0.3461,0.367,0.3947,0.4308,0.4741,0.5206,0.5653,0.6034,0.6308,0.6455,0.6482,0.6425,0.6335,0.6253,0.6193,0.6134,0.6046,0.5901,0.569,0.5421,0.5109,0.4769,0.4417,0.4068,0.3738,0.3437,0.317,0.2936,0.2729,0.254,0.2358,0.2178,0.2,0.1828,0.1663,0.1501,0.134,0.1182,0.1033,0.0897,0.0773,0.0656,0.0547,0.045,0.0371,0.0312,0.0268,0.0232,0.0198,0.0161,0.0122,0.0085,0.0053,0.0029,0.0014,0.0006,0.0002,0.0001],"Private Individuals":[0.0051,0.0075,0.0102,0.0133,0.0166,0.0202,0.0245,0.0298,0.0361,0.0433,0.0511,0.0596,0.0692,0.0806,0.0935,0.1074,0.1217,0.1366,0.1531,0.1722,0.194,0.2177,0.2416,0.2649,0.2883,0.3142,0.3449,0.3801,0.4169,0.451,0.4792,0.5012,0.5195,0.5379,0.5586,0.5812,0.6027,0.6192,0.6283,0.6293,0.6236,0.613,0.5991,0.5834,0.5674,0.552,0.5375,0.5225,0.5052,0.4841,0.4589,0.4304,0.3998,0.3688,0.3385,0.3091,0.2803,0.2518,0.224,0.1979,0.1742,0.1523,0.1314,0.1107,0.0907,0.0727,0.0582,0.0478,0.041,0.037,0.0342,0.0317,0.0288,0.0255,0.0219,0.0183,0.0148,0.0115,0.0083,0.0056,0.0035],"Family owned, external CEO":[0.0014,0.0026,0.0043,0.0064,0.009,0.0117,0.0142,0.0167,0.0192,0.0219,0.0251,0.0288,0.0329,0.0376,0.0429,0.0494,0.0571,0.0661,0.0759,0.0861,0.0964,0.1071,0.1192,0.1336,0.1512,0.1718,0.1947,0.219,0.2447,0.2724,0.3034,0.3385,0.3775,0.4189,0.4606,0.5003,0.5364,0.5678,0.5942,0.6156,0.6322,0.6443,0.6523,0.6575,0.6612,0.6643,0.6659,0.6634,0.6537,0.6341,0.6046,0.568,0.5283,0.4896,0.4546,0.4238,0.3962,0.3701,0.3436,0.316,0.2874,0.2585,0.2298,0.202,0.1752,0.1496,0.1258,0.1044,0.0859,0.0705,0.0579,0.0478,0.0393,0.032,0.0252,0.0189,0.0133,0.0087,0.0052,0.0028,0.0014],"Family owned, family CEO":[0.0073,0.0108,0.0147,0.0189,0.0234,0.0285,0.0345,0.0415,0.05,0.0609,0.0754,0.0947,0.1185,0.145,0.1713,0.195,0.2152,0.2324,0.2489,0.2672,0.2886,0.3131,0.3385,0.3628,0.3851,0.406,0.4269,0.4488,0.4722,0.4963,0.52,0.5418,0.5606,0.5768,0.5912,0.6045,0.6158,0.6231,0.6245,0.6201,0.6113,0.5997,0.5855,0.5671,0.543,0.5121,0.4754,0.4352,0.3946,0.3564,0.3227,0.2944,0.2712,0.2522,0.2352,0.2184,0.2003,0.1812,0.1621,0.1438,0.1268,0.1107,0.0952,0.0804,0.0668,0.0545,0.0438,0.0346,0.0271,0.0213,0.0173,0.0148,0.0132,0.0119,0.0106,0.0091,0.0073,0.0053,0.0035,0.0021,0.0011],"Managers":[0.0074,0.0107,0.0148,0.0199,0.0258,0.0325,0.0397,0.0473,0.0551,0.0629,0.0707,0.0786,0.0868,0.0955,0.1051,0.116,0.1283,0.1421,0.1575,0.1745,0.1932,0.2136,0.2361,0.2605,0.2868,0.3146,0.3434,0.3725,0.4013,0.4289,0.4545,0.4773,0.4966,0.5121,0.5241,0.5332,0.5405,0.5467,0.5525,0.5579,0.5623,0.5648,0.5644,0.5605,0.5527,0.5412,0.5265,0.5092,0.4896,0.4679,0.4441,0.4182,0.3906,0.3621,0.3337,0.3067,0.2821,0.2601,0.2405,0.2227,0.206,0.1898,0.1739,0.1585,0.1439,0.1301,0.1172,0.1049,0.0929,0.0808,0.0686,0.0565,0.0448,0.034,0.0247,0.0171,0.0112,0.007,0.0041,0.0023,0.0012],"Private Equity":[0.0003,0.0006,0.0011,0.002,0.0033,0.005,0.0071,0.0096,0.0128,0.0168,0.022,0.0283,0.0352,0.0422,0.049,0.0555,0.0622,0.0696,0.0778,0.0871,0.0973,0.1087,0.1217,0.137,0.1555,0.1775,0.2031,0.2318,0.2629,0.2953,0.3278,0.3592,0.3886,0.4161,0.4428,0.4705,0.5011,0.5359,0.5743,0.614,0.6511,0.6812,0.7005,0.7073,0.7023,0.6884,0.669,0.6469,0.6236,0.5994,0.5741,0.5477,0.5211,0.4958,0.4729,0.4521,0.4315,0.4083,0.38,0.3459,0.3077,0.2682,0.2306,0.1963,0.1656,0.1377,0.1117,0.0875,0.0655,0.0465,0.0312,0.0196,0.0116,0.0064,0.0033,0.0016,0.0007,0.0003,0.0001,0.0,0.0],"Government":[0.0005,0.001,0.002,0.0039,0.0071,0.0123,0.0202,0.0317,0.0474,0.0675,0.0917,0.119,0.1475,0.1751,0.1993,0.2186,0.232,0.2399,0.2439,0.2462,0.2493,0.2553,0.2657,0.281,0.301,0.3251,0.3523,0.3819,0.4129,0.4444,0.4755,0.5051,0.5322,0.5558,0.5755,0.5911,0.6027,0.6106,0.6148,0.6154,0.6121,0.6045,0.5926,0.5763,0.5562,0.5331,0.508,0.4819,0.4556,0.4293,0.4032,0.3771,0.3507,0.3239,0.2966,0.2692,0.2421,0.2159,0.1909,0.1676,0.146,0.126,0.1074,0.0901,0.074,0.0594,0.0463,0.0349,0.0254,0.0179,0.012,0.0078,0.0048,0.0029,0.0016,0.0009,0.0004,0.0002,0.0001,0.0,0.0],"All except PE":[0.0033,0.0057,0.0086,0.0118,0.0154,0.0196,0.0248,0.0308,0.0373,0.0442,0.0519,0.061,0.0717,0.0833,0.0949,0.106,0.1172,0.1295,0.1438,0.1598,0.1775,0.1962,0.2146,0.2316,0.2492,0.2711,0.2995,0.3325,0.3659,0.3971,0.4252,0.45,0.4707,0.4874,0.5028,0.5206,0.5419,0.564,0.5823,0.5942,0.6003,0.6031,0.6041,0.6028,0.5974,0.5868,0.5716,0.5527,0.5305,0.5048,0.4769,0.4485,0.4203,0.3925,0.3657,0.341,0.3179,0.2949,0.2709,0.2457,0.22,0.1948,0.171,0.1491,0.1293,0.1119,0.0972,0.0849,0.0746,0.0656,0.0574,0.0496,0.0419,0.0345,0.0276,0.0216,0.0163,0.0116,0.0076,0.0044,0.0022]},"stats":{"Dispersed Shareholders":{"n":3020,"mean":3.267,"median":3.278,"share_above3":0.661},"Founder":{"n":1076,"mean":2.773,"median":2.778,"share_above3":0.33},"Private Individuals":{"n":1550,"mean":2.971,"median":2.958,"share_above3":0.465},"Family owned, external CEO":{"n":421,"mean":3.19,"median":3.222,"share_above3":0.629},"Family owned, family CEO":{"n":1520,"mean":2.816,"median":2.833,"share_above3":0.374},"Managers":{"n":243,"mean":2.994,"median":3.0,"share_above3":0.486},"Private Equity":{"n":401,"mean":3.176,"median":3.167,"share_above3":0.633},"Government":{"n":115,"mean":2.866,"median":2.889,"share_above3":0.4},"All except PE":{"n":8488,"mean":3.038,"median":3.056,"share_above3":0.514}}},"developing":{"dens":{"Dispersed Shareholders":[0.0006,0.0012,0.0023,0.0039,0.0063,0.0096,0.0137,0.0189,0.0252,0.0326,0.0412,0.0507,0.0607,0.0709,0.0808,0.0906,0.1008,0.1124,0.1263,0.1434,0.1643,0.1894,0.2196,0.2548,0.2944,0.3358,0.376,0.4128,0.4456,0.4754,0.504,0.5319,0.558,0.5799,0.5953,0.6034,0.6058,0.6055,0.6055,0.6074,0.6105,0.6128,0.6117,0.6056,0.5936,0.5753,0.5505,0.5193,0.4828,0.4438,0.4062,0.3737,0.3481,0.3284,0.3115,0.2943,0.275,0.2539,0.2321,0.2111,0.1912,0.1727,0.1554,0.1389,0.1229,0.1076,0.0932,0.0802,0.069,0.0593,0.0507,0.0426,0.0348,0.0274,0.0205,0.0145,0.0096,0.0059,0.0033,0.0017,0.0008],"Founder":[0.0187,0.0267,0.0359,0.0469,0.0607,0.0779,0.0984,0.1221,0.1481,0.1751,0.2011,0.2251,0.2487,0.2751,0.3074,0.3472,0.3927,0.4397,0.4827,0.5181,0.5457,0.5678,0.5875,0.608,0.6306,0.6538,0.6733,0.6852,0.6882,0.6836,0.673,0.658,0.6407,0.623,0.6052,0.5858,0.5622,0.5321,0.4953,0.4551,0.4163,0.3821,0.3521,0.3236,0.2943,0.2641,0.2343,0.2059,0.1793,0.1546,0.1323,0.1124,0.0948,0.0792,0.0653,0.0531,0.0424,0.0334,0.0263,0.0214,0.0184,0.0165,0.0147,0.0126,0.0101,0.0077,0.0057,0.0042,0.0031,0.0023,0.0018,0.0016,0.0017,0.0018,0.0016,0.0013,0.0008,0.0004,0.0002,0.0001,0.0],"Private Individuals":[0.0099,0.0146,0.0201,0.0264,0.0339,0.0433,0.055,0.0693,0.0858,0.1044,0.1252,0.1485,0.1736,0.1999,0.2264,0.2531,0.2804,0.309,0.3391,0.3709,0.4038,0.4369,0.4691,0.4994,0.5284,0.5575,0.5876,0.618,0.6456,0.667,0.6798,0.6828,0.6762,0.6616,0.6412,0.6178,0.5948,0.575,0.5594,0.5463,0.5319,0.5128,0.4884,0.4603,0.4304,0.399,0.3651,0.3284,0.2896,0.2509,0.2151,0.1842,0.1591,0.1391,0.1227,0.108,0.0941,0.0806,0.0678,0.0558,0.0448,0.0348,0.0259,0.0183,0.0125,0.0085,0.006,0.0046,0.0038,0.003,0.0022,0.0015,0.0008,0.0004,0.0002,0.0001,0.0,0.0,0.0,0.0,0.0],"Family owned, external CEO":[0.0013,0.0028,0.0056,0.0099,0.0157,0.0226,0.0293,0.0348,0.0384,0.0404,0.0423,0.0465,0.0553,0.0704,0.0924,0.1207,0.1531,0.1867,0.2186,0.2466,0.27,0.2893,0.306,0.3218,0.3382,0.3573,0.3811,0.4108,0.447,0.489,0.5357,0.5861,0.6385,0.6895,0.7336,0.7646,0.7783,0.775,0.7593,0.738,0.7163,0.6953,0.6721,0.6415,0.5999,0.5476,0.4899,0.4342,0.3869,0.3508,0.3241,0.302,0.2795,0.2527,0.2203,0.1835,0.145,0.1082,0.0766,0.0527,0.0377,0.0315,0.0322,0.0372,0.0433,0.0476,0.0487,0.0461,0.0407,0.0338,0.0265,0.0195,0.0135,0.0087,0.0052,0.0028,0.0014,0.0006,0.0002,0.0001,0.0],"Family owned, family CEO":[0.0274,0.0387,0.0507,0.0624,0.0734,0.0837,0.0939,0.1056,0.1207,0.1409,0.1669,0.1981,0.2329,0.2691,0.3048,0.3385,0.3692,0.3969,0.4219,0.4448,0.4658,0.4848,0.5019,0.5179,0.5347,0.5545,0.578,0.6033,0.6269,0.6456,0.6581,0.6642,0.664,0.6572,0.6439,0.6249,0.6012,0.5734,0.5419,0.5074,0.4709,0.4337,0.3969,0.3608,0.3258,0.292,0.2597,0.2297,0.2027,0.1793,0.1597,0.1437,0.1305,0.1195,0.1095,0.0997,0.089,0.0773,0.0648,0.0527,0.0419,0.0332,0.0266,0.0215,0.0171,0.0131,0.0093,0.006,0.0035,0.0018,0.0008,0.0003,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"Managers":[0.0077,0.0125,0.0192,0.0282,0.0396,0.0535,0.0694,0.0869,0.1054,0.1244,0.1434,0.1623,0.1813,0.2005,0.2202,0.2409,0.2631,0.2873,0.3141,0.3442,0.3778,0.4146,0.4535,0.4927,0.5299,0.5626,0.5892,0.6089,0.6218,0.6292,0.6326,0.6333,0.6319,0.628,0.6207,0.6085,0.5905,0.5662,0.5363,0.5024,0.4668,0.4319,0.3998,0.3717,0.3479,0.3283,0.312,0.2982,0.2859,0.2744,0.2627,0.2502,0.2362,0.2201,0.202,0.1823,0.162,0.1419,0.1231,0.1061,0.091,0.0776,0.0656,0.0546,0.0444,0.0351,0.0268,0.0196,0.0138,0.0092,0.0059,0.0036,0.0021,0.0011,0.0006,0.0003,0.0001,0.0001,0.0,0.0,0.0],"Private Equity":[0.0025,0.0049,0.0089,0.015,0.0235,0.0346,0.0487,0.0661,0.0871,0.1118,0.1395,0.1679,0.1932,0.2113,0.2192,0.2156,0.202,0.1813,0.1573,0.1339,0.1149,0.1036,0.1029,0.115,0.1409,0.1806,0.233,0.2966,0.3695,0.4482,0.5278,0.6014,0.6613,0.7018,0.7218,0.7259,0.7232,0.7231,0.7308,0.745,0.758,0.7596,0.7414,0.7001,0.639,0.5658,0.49,0.42,0.3612,0.3159,0.283,0.2597,0.2423,0.227,0.2115,0.1944,0.1763,0.1583,0.1418,0.1276,0.116,0.107,0.1004,0.0959,0.0929,0.0903,0.0865,0.0804,0.0713,0.0596,0.0465,0.0338,0.0227,0.0141,0.0081,0.0042,0.002,0.0009,0.0004,0.0001,0.0],"Government":[0.0072,0.0128,0.0209,0.0312,0.0431,0.0554,0.0671,0.0777,0.0875,0.0972,0.1077,0.119,0.1307,0.1422,0.154,0.1675,0.1856,0.2111,0.2452,0.2868,0.3323,0.3775,0.419,0.456,0.4898,0.5226,0.556,0.5907,0.626,0.6614,0.6971,0.7333,0.7696,0.8035,0.8305,0.8452,0.8431,0.8221,0.783,0.7293,0.6661,0.5987,0.5314,0.4665,0.4055,0.3488,0.2974,0.2521,0.2138,0.1821,0.1557,0.1324,0.1105,0.0892,0.0689,0.0512,0.0372,0.0276,0.0219,0.0188,0.0167,0.0146,0.0121,0.0092,0.0064,0.004,0.0024,0.0015,0.0013,0.0018,0.003,0.005,0.0075,0.0103,0.0127,0.0142,0.0143,0.0129,0.0106,0.0078,0.0052],"All except PE":[0.0121,0.0186,0.0259,0.0339,0.0432,0.0544,0.0669,0.0807,0.096,0.1132,0.1322,0.153,0.176,0.2012,0.2286,0.2578,0.2887,0.3206,0.3522,0.3817,0.408,0.4315,0.4538,0.4765,0.5017,0.5303,0.561,0.5896,0.6118,0.6265,0.6358,0.6423,0.647,0.648,0.6431,0.6315,0.6139,0.5914,0.5659,0.5401,0.5153,0.4903,0.4636,0.4355,0.4065,0.3757,0.3427,0.308,0.2734,0.2409,0.2127,0.1903,0.1732,0.159,0.1446,0.1283,0.1104,0.0932,0.0786,0.0673,0.0585,0.0514,0.0455,0.0402,0.0351,0.03,0.0252,0.0211,0.0177,0.0149,0.0123,0.01,0.0081,0.0065,0.0052,0.004,0.0029,0.0019,0.0011,0.0005,0.0002]},"stats":{"Dispersed Shareholders":{"n":1056,"mean":2.996,"median":3.0,"share_above3":0.474},"Founder":{"n":2163,"mean":2.444,"median":2.444,"share_above3":0.153},"Private Individuals":{"n":991,"mean":2.607,"median":2.611,"share_above3":0.239},"Family owned, external CEO":{"n":279,"mean":2.831,"median":2.833,"share_above3":0.355},"Family owned, family CEO":{"n":1019,"mean":2.511,"median":2.5,"share_above3":0.189},"Managers":{"n":40,"mean":2.65,"median":2.639,"share_above3":0.225},"Private Equity":{"n":64,"mean":2.874,"median":2.917,"share_above3":0.406},"Government":{"n":178,"mean":2.625,"median":2.667,"share_above3":0.185},"All except PE":{"n":6085,"mean":2.624,"median":2.611,"share_above3":0.251}}}},"fig2":[{"ownership":"Dispersed Shareholders","raw":3.197,"adj":3.053,"n":4076},{"ownership":"Family owned, external CEO","raw":3.047,"adj":3.013,"n":700},{"ownership":"Family owned, family CEO","raw":2.694,"adj":2.734,"n":2539},{"ownership":"Founder","raw":2.554,"adj":2.727,"n":3239},{"ownership":"Government","raw":2.719,"adj":2.814,"n":293},{"ownership":"Managers","raw":2.946,"adj":2.815,"n":283},{"ownership":"Private Equity","raw":3.134,"adj":2.965,"n":465},{"ownership":"Private Individuals","raw":2.829,"adj":2.844,"n":2541}],"countries":[{"country":"Argentina","n":566,"n_pe":4,"pe":2.889,"other":2.698,"dev":false},{"country":"Australia","n":470,"n_pe":15,"pe":2.774,"other":3.007,"dev":true},{"country":"Brazil","n":1145,"n_pe":11,"pe":3.136,"other":2.678,"dev":false},{"country":"Canada","n":418,"n_pe":33,"pe":3.172,"other":3.14,"dev":true},{"country":"Chile","n":544,"n_pe":8,"pe":2.528,"other":2.735,"dev":false},{"country":"China","n":761,"n_pe":1,"pe":2.667,"other":2.712,"dev":false},{"country":"Colombia","n":170,"n_pe":3,"pe":3.056,"other":2.569,"dev":false},{"country":"Ethiopia","n":131,"n_pe":0,"pe":NaN,"other":2.224,"dev":false},{"country":"France","n":751,"n_pe":36,"pe":3.04,"other":3.021,"dev":true},{"country":"Germany","n":685,"n_pe":29,"pe":3.441,"other":3.197,"dev":true},{"country":"Ghana","n":107,"n_pe":3,"pe":2.111,"other":2.238,"dev":false},{"country":"Greece","n":585,"n_pe":7,"pe":2.648,"other":2.721,"dev":true},{"country":"India","n":921,"n_pe":2,"pe":2.972,"other":2.552,"dev":false},{"country":"Italy","n":628,"n_pe":20,"pe":3.117,"other":2.972,"dev":true},{"country":"Japan","n":172,"n_pe":0,"pe":NaN,"other":3.233,"dev":true},{"country":"Kenya","n":184,"n_pe":3,"pe":2.926,"other":2.53,"dev":false},{"country":"Mexico","n":524,"n_pe":5,"pe":3.405,"other":2.901,"dev":false},{"country":"Mozambique","n":109,"n_pe":5,"pe":2.0,"other":2.034,"dev":false},{"country":"Myanmar","n":146,"n_pe":1,"pe":2.722,"other":2.367,"dev":false},{"country":"New Zealand","n":149,"n_pe":8,"pe":3.118,"other":2.837,"dev":true},{"country":"Nicaragua","n":97,"n_pe":1,"pe":3.222,"other":2.388,"dev":false},{"country":"Nigeria","n":118,"n_pe":0,"pe":NaN,"other":2.516,"dev":false},{"country":"Poland","n":364,"n_pe":10,"pe":3.223,"other":2.877,"dev":true},{"country":"Portugal","n":410,"n_pe":7,"pe":3.135,"other":2.816,"dev":true},{"country":"Republic of Ireland","n":161,"n_pe":5,"pe":2.756,"other":2.767,"dev":true},{"country":"Singapore","n":373,"n_pe":0,"pe":NaN,"other":2.927,"dev":true},{"country":"Spain","n":213,"n_pe":8,"pe":2.667,"other":2.747,"dev":true},{"country":"Sweden","n":377,"n_pe":44,"pe":3.133,"other":3.195,"dev":true},{"country":"Tanzania","n":150,"n_pe":1,"pe":2.5,"other":2.249,"dev":false},{"country":"Turkey","n":332,"n_pe":15,"pe":3.078,"other":2.688,"dev":false},{"country":"United Kingdom","n":1617,"n_pe":108,"pe":3.174,"other":3.009,"dev":true},{"country":"United States","n":1516,"n_pe":71,"pe":3.412,"other":3.302,"dev":true},{"country":"Vietnam","n":76,"n_pe":0,"pe":NaN,"other":2.655,"dev":false},{"country":"Zambia","n":68,"n_pe":1,"pe":3.111,"other":2.311,"dev":false}],"regs":{"t2":{"t2_1":[{"o_founder":[-0.854,0.046],"o_famceo":[-0.652,0.047],"o_famextceo":[-0.127,0.055],"o_dispersed":[0.097,0.045],"o_private":[-0.449,0.046],"o_gov":[-0.619,0.068],"o_other":[-0.276,0.053],"o_managers":[-0.272,0.075]},15038],"t2_2":[{"o_founder":[-0.48,0.045],"o_famceo":[-0.43,0.045],"o_famextceo":[0.02,0.052],"o_dispersed":[0.135,0.043],"o_private":[-0.237,0.044],"o_gov":[-0.284,0.068],"o_other":[-0.099,0.05],"o_managers":[-0.242,0.071]},15038],"t2_3":[{"o_founder":[-0.323,0.039],"o_famceo":[-0.32,0.039],"o_famextceo":[-0.034,0.045],"o_dispersed":[0.061,0.037],"o_private":[-0.137,0.038],"o_gov":[-0.322,0.06],"o_other":[-0.102,0.044],"o_managers":[-0.119,0.063]},15038]},"t3":{"zallops":[[0.149,0.037],15038],"ztargets":[[0.094,0.037],15037],"zpeople":[[0.031,0.043],15038],"zorg_inputs":[[-0.02,0.037],11598],"zorg_demand":[[0.111,0.058],11598]}}};
+const ext=[
+ ["B","B0","All firms (paper's main result)",0.11,0.036,0.04,0.181,15038],
+ ["B","B1","Rich countries only",0.102,0.039,0.025,0.179,8889],
+ ["B","B2","Emerging countries only",0.139,0.089,-0.036,0.314,6149],
+ ["B","B3","Without size, age and skill controls",0.157,0.038,0.082,0.232,15038],
+ ["B","B4","Survey years 2013 to 2014 only",0.142,0.061,0.022,0.261,4811],
+ ["A","A1","Re-interviewed firms, compared across firms",0.096,0.055,-0.013,0.204,6747],
+ ["A","A2","Same firm over time (all switches)",-0.02,0.082,-0.181,0.141,6747],
+ ["A","A3a","Same firm: bought by PE only",-0.095,0.098,-0.286,0.096,6654],
+ ["A","A3b","Same firm: sold by PE only",0.144,0.152,-0.154,0.441,6539]];
+const COL={"Private Equity":"var(--pe)","Dispersed Shareholders":"var(--alt2)","Family owned, family CEO":"#f47230","Founder":"#6a4ce2","Family owned, external CEO":"#ee7fac","Private Individuals":"#c98a00","Government":"#ec4647","Managers":"#00a3a3","All except PE":"var(--ink)"};
+const NICE={"Private Equity":"Private equity","Dispersed Shareholders":"Many shareholders (listed)","Family owned, family CEO":"Family firm, family CEO","Founder":"Founder-owned","Family owned, external CEO":"Family firm, outside CEO","Private Individuals":"Private individuals","Government":"Government","Managers":"Managers","All except PE":"All except PE"};
+const order=["Private Equity","All except PE","Dispersed Shareholders","Family owned, external CEO","Managers","Private Individuals","Government","Family owned, family CEO","Founder"];
+const on=new Set(["Private Equity","All except PE","Dispersed Shareholders","Family owned, family CEO"]);
+let region="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fx=v=>(v+1e-6).toFixed(2);const P2={"Dispersed Shareholders":[3.20,3.05],"Private Equity":[3.13,2.96],"Family owned, external CEO":[3.05,3.01],"Managers":[2.95,2.82],"Private Individuals":[2.83,2.84],"Government":[2.72,2.81],"Family owned, family CEO":[2.69,2.73],"Founder":[2.55,2.73]};const f3=v=>(v>0?"+":v<0?"\u2212":"")+Math.abs(v).toFixed(3);const f2=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2);
+const tip=document.getElementById("tip");
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);const y=e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16;tip.style.left=x+"px";tip.style.top=y+"px"};
+const hideTip=()=>tip.style.opacity=0;
+
+/* ---------- density chart ---------- */
+const gl=document.getElementById("groupList");
+gl.innerHTML=order.map(g=>`<label class="ck"><input type="checkbox" value="${esc(g)}" ${on.has(g)?"checked":""}><span class="sw" style="background:${COL[g]}${g==="All except PE"?";height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 8px)":""}"></span>${esc(NICE[g])}</label>`).join("");
+gl.addEventListener("change",e=>{e.target.checked?on.add(e.target.value):on.delete(e.target.value);drawDens();stats()});
+document.getElementById("regionCtl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;region=b.dataset.r;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawDens();stats()});
+const ds=document.getElementById("dens");
+function drawDens(){
+ const W=ds.clientWidth,H=ds.clientHeight,m={l:40,r:14,t:14,b:40};const R=D.regions[region],grid=D.grid;
+ const gs=order.filter(g=>on.has(g)&&R.dens[g]&&R.stats[g].n>=20);
+ const ymax=Math.max(0.2,...gs.flatMap(g=>R.dens[g]))*1.08;
+ const X=v=>m.l+(v-1)/4*(W-m.l-m.r),Y=v=>H-m.b-v/ymax*(H-m.t-m.b);
+ let s="";const step=ymax>0.9?0.2:0.1;
+ for(let v=0;v<=ymax;v+=step)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`;
+ for(let v=1;v<=5;v+=W<520?1:0.5)s+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v%1?v.toFixed(1):v}</text>`;
+ s+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">Management score (1 = poor, 5 = best practice)</text>`;
+ s+=`<text x="${m.l}" y="${m.t-2}" >Share of firms</text>`;
+ for(const g of gs){const p=R.dens[g].map((v,i)=>`${X(grid[i]).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  if(g==="Private Equity")s+=`<polygon points="${X(1)},${Y(0)} ${p} ${X(5)},${Y(0)}" fill="var(--pe)" opacity=".15"/>`;
+  s+=`<polyline points="${p}" fill="none" stroke="${COL[g]}" stroke-width="${g==="Private Equity"?3:2}" ${g==="All except PE"?'stroke-dasharray="6 4"':""} stroke-linejoin="round"/>`}
+ if(on.has("Private Equity")&&R.stats["Private Equity"].n<20)s+=`<text class="lab" x="${W/2}" y="${m.t+30}" text-anchor="middle">Too few PE firms in emerging countries to draw a curve</text>`;
+ s+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="hit"/>`;
+ ds.innerHTML=s;
+ const hit=ds.querySelector("#hit"),xh=ds.querySelector("#xh");
+ hit.onmousemove=e=>{const r=ds.getBoundingClientRect();const v=1+(e.clientX-r.left-m.l)/(W-m.l-m.r)*4;const i=Math.max(0,Math.min(grid.length-1,Math.round((v-1)/0.05)));xh.setAttribute("x1",X(grid[i]));xh.setAttribute("x2",X(grid[i]));xh.setAttribute("opacity",.4);
+  showTip(e,`<b>Score ${grid[i].toFixed(2)}</b><br>`+gs.slice().sort((a,b)=>R.dens[b][i]-R.dens[a][i]).map(g=>`${esc(NICE[g])}: ${R.dens[g][i].toFixed(2)}`).join("<br>"))};
+ hit.onmouseleave=()=>{xh.setAttribute("opacity",0);hideTip()};
+}
+function stats(){const R=D.regions[region];document.querySelector("#statTab tbody").innerHTML=order.filter(g=>on.has(g)).map(g=>{const s=R.stats[g];return `<tr class="${g==="Private Equity"?"pe":""}"><td>${esc(NICE[g])}</td><td class="num">${s.n.toLocaleString()}</td><td class="num">${s.n?s.mean.toFixed(2):"–"}</td><td class="num">${s.n?Math.round(s.share_above3*100)+"%":"–"}</td></tr>`}).join("")}
+const roD=new ResizeObserver(drawDens);roD.observe(ds);stats();
+
+/* ---------- dumbbell ---------- */
+let sortBy="raw";const dm=document.getElementById("dumb");
+document.getElementById("sortCtl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sortBy=b.dataset.s;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawDumb()});
+function drawDumb(){
+ const W=dm.clientWidth,H=dm.clientHeight,narrow=W<560,m={l:narrow?130:210,r:20,t:30,b:36};
+ const rows=D.fig2.slice().sort((a,b)=>b[sortBy]-a[sortBy]);const lo=2.45,hi=3.25;
+ const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),rh=(H-m.t-m.b)/rows.length;
+ const lx=narrow?8:m.l;let s=`<circle cx="${lx+6}" cy="12" r="6" fill="var(--ink)"/><text x="${lx+18}" y="16">Plain average</text><circle cx="${lx+126}" cy="12" r="6" fill="var(--bg)" stroke="var(--pe)" stroke-width="3"/><text x="${lx+138}" y="16">${narrow?"Adjusted":"Adjusted for country &amp; industry"}</text>`;
+ for(let v=2.5;v<=3.21;v+=0.1)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/>${narrow&&Math.round(v*10)%2?"":`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v.toFixed(1)}</text>`}`;
+ s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">Average management score</text>`;
+ rows.forEach((r,i)=>{const y=m.t+rh*(i+.5),pe=r.ownership==="Private Equity";const nm=NICE[r.ownership];
+  s+=`<g class="dr" data-i="${i}">${pe?`<rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="var(--pe)" opacity=".1"/>`:""}<rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/>
+  <text class="lab" x="${m.l-12}" y="${y+4}" text-anchor="end" style="font-weight:${pe?800:500}">${esc(narrow?nm.replace("Family firm, ","Family, ").replace("Many shareholders (listed)","Listed firm"):nm)}</text>
+  <line x1="${X(r.raw)}" x2="${X(r.adj)}" y1="${y}" y2="${y}" stroke="var(--grey)" stroke-width="3"/>
+  <circle cx="${X(r.raw)}" cy="${y}" r="7" fill="var(--ink)"/><circle cx="${X(r.adj)}" cy="${y}" r="7" fill="var(--bg)" stroke="var(--pe)" stroke-width="3"/></g>`});
+ dm.innerHTML=s;
+ dm.querySelectorAll(".dr").forEach(g=>{const r=rows[g.dataset.i];g.onmousemove=e=>showTip(e,`<b>${esc(NICE[r.ownership])}</b><br>${r.n.toLocaleString()} interviews<br>Plain average: ${P2[r.ownership][0].toFixed(2)}<br>Adjusted: ${P2[r.ownership][1].toFixed(2)}<br>(values as published in the paper)`);g.onmouseleave=hideTip});
+}
+const roM=new ResizeObserver(drawDumb);roM.observe(dm);
+
+/* ---------- forest plot ---------- */
+let ff="all";const fs=document.getElementById("forest");
+document.getElementById("forestCtl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ff=b.dataset.f;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);drawForest()});
+function drawForest(){
+ const W=fs.clientWidth,H=fs.clientHeight,narrow=W<560,m={l:narrow?150:270,r:16,t:16,b:40};
+ const rows=ext.filter(r=>ff==="all"||r[0]===ff);const lo=-0.3,hi=0.45;
+ const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),rh=(H-m.t-m.b)/rows.length;
+ let s="";for(let v=-0.3;v<=0.451;v+=0.15){const z=Math.abs(v)<1e-9;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${z?"var(--ink)":"var(--line)"}" ${z?'stroke-width="1.5"':""}/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${z?"0":f2(v)}</text>`}
+ s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">PE gap in standard deviations (right of 0 = PE better)</text>`;
+ rows.forEach((r,i)=>{const y=m.t+rh*(i+.5),c=r[0]==="A"?"var(--alt2)":"var(--pe)",sig=r[5]>0||r[6]<0;
+  if(ff==="all"&&i>0&&rows[i-1][0]!==r[0])s+=`<line x1="0" x2="${W}" y1="${y-rh/2}" y2="${y-rh/2}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+  s+=`<g class="fr" data-i="${i}"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/>
+  <text class="lab" x="${m.l-12}" y="${y+4}" text-anchor="end">${esc(narrow?r[2].replace("Re-interviewed firms, compared across firms","Across firms (re-interviewed)").replace("Without size, age and skill controls","No firm controls").replace(" (paper's main result)",""):r[2])}</text>
+  <line x1="${X(r[5])}" x2="${X(r[6])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="${X(r[3])}" cy="${y}" r="7" fill="${sig?c:"var(--bg)"}" stroke="${c}" stroke-width="2.5"/></g>`});
+ fs.innerHTML=s;
+ fs.querySelectorAll(".fr").forEach(g=>{const r=rows[g.dataset.i];g.onmousemove=e=>showTip(e,`<b>${esc(r[2])}</b><br>PE gap: ${f2(r[3])} SD<br>95% range: ${f2(r[5])} to ${f2(r[6])}<br>${r[7].toLocaleString()} interviews<br>${r[5]>0?"Clearly above zero":"Cannot rule out zero"}`);g.onmouseleave=hideTip});
+}
+const roF=new ResizeObserver(drawForest);roF.observe(fs);
+
+/* ---------- table 2 & 3 ---------- */
+const t2rows=[["o_dispersed","Dispersed Shareholders"],["o_famextceo","Family owned, external CEO"],["o_managers","Managers"],["o_other",null],["o_private","Private Individuals"],["o_gov","Government"],["o_famceo","Family owned, family CEO"],["o_founder","Founder"]];
+let col=2;
+function t2(){const cols=["t2_1","t2_2","t2_3"];document.querySelector("#t2 tbody").innerHTML=`<tr class="pe"><td>Private equity (comparison group)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>`+t2rows.map(([k,g])=>`<tr><td>${g?esc(NICE[g]):"Other owners"}</td>${cols.map((c,j)=>{const[b,se]=D.regs.t2[c][0][k];return `<td class="num ${j===col?"sel":""}"><span class="${Math.abs(b/se)>1.96?"sig":""}">${f3(b)}</span> <span class="note">(${se.toFixed(3)})</span></td>`}).join("")}</tr>`).join("");
+ document.querySelectorAll("#t2 thead th").forEach((th,j)=>th.classList.toggle("sel",j-1===col))}
+document.getElementById("colCtl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;col=+b.dataset.c;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);t2()});t2();
+const t3n={zallops:"Operations (lean methods, monitoring)",ztargets:"Targets",zpeople:"Incentives (pay, promotion, firing)",zorg_inputs:"Decentralisation: hiring, investment",zorg_demand:"Decentralisation: sales, products"};
+const P3={zallops:[0.147,0.037,1],ztargets:[0.090,0.037,1],zpeople:[0.027,0.043,0],zorg_inputs:[-0.020,0.037,0],zorg_demand:[0.114,0.058,1]};
+document.querySelector("#t3 tbody").innerHTML=Object.entries(D.regs.t3).map(([k,[[b]]])=>`<tr><td>${t3n[k]}</td><td class="num"><span class="${P3[k][2]?"sig":""}">${f3(P3[k][0])}</span></td><td class="num">${P3[k][1].toFixed(3)}</td><td class="num">${f3(b)}</td></tr>`).join("");
+
+/* ---------- countries ---------- */
+const sl=document.getElementById("minPe");
+function ctab(){const k=+sl.value;document.getElementById("minPeV").textContent=k;const rows=D.countries.filter(c=>c.n_pe>=k).sort((a,b)=>b.n_pe-a.n_pe);
+ document.querySelector("#ctab tbody").innerHTML=rows.map(c=>{const d=c.pe-c.other;return `<tr title="${esc(c.country)}: ${c.n_pe} PE interviews out of ${c.n}"><td>${esc(c.country)}</td><td class="num">${c.n_pe}</td><td class="num">${c.n.toLocaleString()}</td><td class="num">${c.pe.toFixed(2)}</td><td class="num">${c.other.toFixed(2)}</td><td class="num"><span class="${d>0?"sig":""}">${f2(d)}</span></td></tr>`}).join("")||`<tr><td colspan="6">No country has that many PE interviews.</td></tr>`;
+ const pos=rows.filter(c=>c.pe>c.other).length,tot=D.countries.reduce((a,c)=>a+c.n_pe,0),sh=rows.reduce((a,c)=>a+c.n_pe,0);
+ document.getElementById("cSum").textContent=`${rows.length} countries shown, holding ${Math.round(sh/tot*100)}% of all PE interviews. PE firms score higher than other local firms in ${pos} of them.`}
+sl.addEventListener("input",ctab);ctab();
+
+/* ---------- quiz ---------- */
+const Q=[
+ {q:"1. In the raw data, PE firms average 3.13 and are second only to listed firms with many shareholders. After removing country and industry differences, PE falls to 2.96 and to third place. What is the best explanation?",
+  o:["PE firms in the survey were interviewed by stricter interviewers","PE firms are concentrated in countries and industries where management is good for every firm, so part of the raw lead is location, not ownership","PE ownership makes management worse once a firm is in a rich country","The adjustment removes most of the PE firms from the sample"],a:1,
+  e:"Composition. Most PE interviews come from the US, UK, Sweden and France (see the country table), where all firms score high. Comparing PE firms with firms in the same country and industry removes that advantage, so the gap shrinks but does not vanish: PE still beats founder and family-CEO firms by about 0.3 standard deviations.",
+  mini:()=>D.fig2.slice().sort((a,b)=>b.adj-a.adj).slice(0,5).map(r=>bar(NICE[r.ownership]+" (adj.)",r.adj,2.4,3.25,r.ownership==="Private Equity",P2[r.ownership][1].toFixed(2))).join("")},
+ {q:"2. Comparing different firms, PE firms score 0.096 SD higher (re-interviewed sample). Comparing each firm only with itself over time, the estimate is −0.02 with a standard error of 0.082. What can we conclude?",
+  o:["PE ownership causes a large improvement in management","The across-firm gap is mainly selection: PE buys firms that were already well managed, though the within-firm estimate is too imprecise to rule out a modest effect","PE firms lie about their management practices","Because −0.02 is negative, PE clearly harms management"],a:1,
+  e:"The firm-by-firm comparison removes everything fixed about a firm, including how well it was run before PE arrived. The gap disappears, which points to selection. But only 124 firms switch ownership, the 95% range runs from −0.18 to +0.14, and errors in the reported ownership bias the estimate toward zero. So we cannot exclude a true effect of the paper's size.",
+  mini:()=>ext.filter(r=>r[1]==="A1"||r[1]==="A2").map(r=>bar(r[1]==="A1"?"Across firms":"Same firm",r[3],-0.2,0.2,r[1]==="A1",f2(r[3]),true)).join("")},
+ {q:"3. Looking at the areas of management with all controls, which statement matches the results?",
+  o:["PE firms are better at everything by the same amount","The PE advantage is largest in operations (lean methods, monitoring) and targets, while for incentives (pay and promotion) it is small and not statistically clear","PE firms are worse at setting targets","PE firms centralise every decision at head office"],a:1,
+  e:"In the paper, operations (+0.147) and targets (+0.090) are significantly above zero, while incentives (+0.027) become insignificant once all controls are added. On decentralisation, PE plant managers have more say over sales, marketing and new products (+0.114, significant at 5%), but not over hiring and investment (−0.02).",
+  mini:()=>Object.entries(P3).map(([k,[b]])=>bar(t3n[k].split(" (")[0].replace("Decentralisation: ","Decentr.: "),b,-0.05,0.2,k==="zallops",f2(b),true)).join("")}];
+function bar(l,v,lo,hi,hl,txt,zero){const z=zero?(0-lo)/(hi-lo)*100:0,p=(v-lo)/(hi-lo)*100;const left=zero?Math.min(z,p):0,w=zero?Math.abs(p-z):p;
+ return `<div class="row"><span>${esc(l)}</span><div style="position:relative;height:18px">${zero?`<div style="position:absolute;left:${z}%;top:-3px;bottom:-3px;border-left:1.5px solid var(--ink)"></div>`:""}<div class="bar ${hl?"pe":""}" style="position:absolute;left:${left}%;width:${Math.max(w,1)}%;height:18px"></div></div><span class="v">${txt}</span></div>`}
+document.getElementById("qs").innerHTML=Q.map((x,i)=>`<div class="q" data-q="${i}"><button class="qh" aria-expanded="false"><span>${esc(x.q)}</span><span class="pm">Show choices</span></button><div class="qb qgrid"><div><div class="opts">${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join("")}</div><div class="ans" aria-live="polite"><b>Correct answer: ${String.fromCharCode(65+x.a)}.</b> ${esc(x.e)}</div></div><div class="panel mini ev"><h3>The evidence</h3>${x.mini()}</div></div></div>`).join("")+`<p id="score" class="note" aria-live="polite"></p>`;
+document.getElementById("qs").addEventListener("click",e=>{const h=e.target.closest(".qh");if(!h)return;const q=h.parentNode,o=q.classList.toggle("open");h.setAttribute("aria-expanded",o);h.querySelector(".pm").textContent=o?"Hide":"Show choices"});
+const got={};
+document.getElementById("qs").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const box=b.closest(".q"),i=+box.dataset.q,j=+b.dataset.j;
+ box.querySelectorAll(".opt").forEach(o=>o.classList.remove("ok","no"));b.classList.add(j===Q[i].a?"ok":"no");if(j!==Q[i].a)box.querySelectorAll(".opt")[Q[i].a].classList.add("ok");
+ box.querySelector(".ans").classList.add("show");box.querySelector(".ev").classList.add("show");if(!(i in got))got[i]=j===Q[i].a;
+ document.getElementById("score").textContent=`First-try score: ${Object.values(got).filter(Boolean).length} of ${Object.keys(got).length} answered.`});
+}
+</script>
+</body>
+</html>
