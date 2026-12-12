@@ -1,0 +1,57 @@
+Table 2 (b, se) for columns 1 / 2 / 3, firm-clustered SE
+founder      -0.854 0.046 | -0.480 0.045 | -0.323 0.039 
+famceo       -0.652 0.047 | -0.430 0.045 | -0.320 0.039 
+famextceo    -0.127 0.055 | 0.020 0.052 | -0.034 0.045 
+dispersed    0.097 0.045 | 0.135 0.043 | 0.061 0.037 
+private      -0.449 0.046 | -0.237 0.044 | -0.137 0.038 
+gov          -0.619 0.068 | -0.284 0.068 | -0.322 0.060 
+other        -0.276 0.053 | -0.099 0.050 | -0.102 0.044 
+managers     -0.272 0.075 | -0.242 0.071 | -0.119 0.063 
+N: 15038 15038 15038 
+Adjusted R2: 0.132 0.258 0.449 
+
+Figure 2 raw / adjusted (n)
+Founder                      2.55 / 2.73 (3239)
+Family owned, family CEO     2.69 / 2.73 (2539)
+Government                   2.72 / 2.81 (293)
+Private Individuals          2.83 / 2.84 (2541)
+Managers                     2.95 / 2.82 (283)
+Family owned, external CEO   3.05 / 3.01 (700)
+Private Equity               3.13 / 2.96 (465)
+Dispersed Shareholders       3.20 / 3.05 (4076)
+
+Figure 1 means: PE 3.13 | all except PE 2.87 
+
+Counts
+interviews 15038 
+firms 11370 
+countries 34 
+pe_interviews 465 
+year_min 2002 
+year_max 2014 
+reinterviewed_firms 3079 
+pe_switches 124 
+into_pe 82 
+out_of_pe 42 
+share_ownership_type_changes 37.2 
+
+OVB from firm size, PE gap vs founder-run firms (firms reporting size)
+N 15010 
+beta_size 0.232 
+delta 0.521 
+bias 0.121 
+gap_short 0.853 
+gap_long 0.732 
+delta_dispersed -0.296 
+
+Extension and robustness (from code/extension_results.csv)
+  id                            label    gap    se     p ci_low ci_high     N
+  A1 Pooled OLS, re-interviewed firms  0.096 0.055 0.083 -0.013   0.204  6747
+  A2    Firm FE, re-interviewed firms -0.020 0.082 0.806 -0.181   0.141  6747
+ A3a   Firm FE, switches into PE only -0.095 0.098 0.332 -0.286   0.096  6654
+ A3b Firm FE, switches out of PE only  0.144 0.152 0.344 -0.154   0.441  6539
+  B0             Baseline (all firms)  0.110 0.036 0.002  0.040   0.181 15038
+  B1              Developed countries  0.102 0.039 0.010  0.025   0.179  8889
+  B2             Developing countries  0.139 0.089 0.118 -0.036   0.314  6149
+  B3            Without firm controls  0.157 0.038 0.000  0.082   0.232 15038
+  B4             Waves 2013-2014 only  0.142 0.061 0.020  0.022   0.261  4811

@@ -6,10 +6,18 @@ Replication package for our Problem Set 3 report in Empirical Methods (Universit
 
 **Original replication package (authors):** openICPSR project 113354, https://doi.org/10.3886/E113354V1
 
+**Website (Problem Set 4):** https://jakubkyr.github.io/pe-management-replication/
+
 ## Folder structure
 
 ```
 .
+├── docs/                       the website, served by GitHub Pages
+│   ├── index.html, style.css, app.js
+│   └── data.js                 every number on the site (generated, do not edit)
+├── website/
+│   ├── export_data.R           writes docs/data.js from the data and code/extension_results.csv
+│   └── check_values.txt        plain list of every exported number, for checking the site
 ├── code/
 │   ├── ps3_analysis.R          the only script: produces every table and figure in the report
 │   ├── figure1.png             output of the script (Figure 1 in the report)
@@ -37,6 +45,18 @@ The script prints Table 2 and Table 3 of the paper to the console and writes `fi
 | 1 Replication | `figure1.png`, `figure2.png` | Figures 1 and 2 |
 | 2 Extension | Pooled OLS vs firm fixed effects, switches into and out of PE, Hausman test | Table 2, Section 5.1 |
 | 3 Robustness | Pooled PE gap by country group, without firm controls, latest waves | Table 3 |
+
+## Website
+
+The site in `docs/` is static HTML, CSS and JavaScript with no external libraries. Every number it shows is read from `docs/data.js`, which is written by `website/export_data.R`. That script reruns the replication regressions of `code/ps3_analysis.R` (Table 2, Figures 1 and 2), reads the extension results from `code/extension_results.csv` unchanged, and computes the numbers used in the exam questions. It does not modify any file in `code/` or in the data folder.
+
+To rebuild the data:
+
+1. Install the packages once: `install.packages(c("haven", "sandwich", "lmtest", "jsonlite"))`.
+2. Set the working directory to the `website` folder.
+3. Run `source("export_data.R")`. It writes `../docs/data.js` and `check_values.txt`.
+
+To view the site locally, open `docs/index.html` in a browser, or run `python3 -m http.server` in `docs/` and go to http://localhost:8000.
 
 ## Software
 

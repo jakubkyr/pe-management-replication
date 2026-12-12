@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Are private equity owners better managers?</title>
+<meta name="description" content="An interactive replication of Bloom, Sadun and Van Reenen (2015), Do Private Equity Owned Firms Have Better Management Practices?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="topnav-inner">
+    <a class="brand" href="#top">PE and Management</a>
+    <ul>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#owners">Owners</a></li>
+      <li><a href="#regression">Regression</a></li>
+      <li><a href="#selection">Selection</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page" id="top">
+
+<header class="titleblock">
+  <p class="badge">AER: Papers &amp; Proceedings, 2015</p>
+  <h1>Are private equity owners better managers?</h1>
+  <p class="subtitle">An interactive replication of Bloom, Sadun and Van Reenen</p>
+  <p class="citation">Bloom, N., Sadun, R. and Van Reenen, J. (2015). "Do Private Equity Owned Firms Have Better Management Practices?" <i>American Economic Review: Papers &amp; Proceedings</i>, 105(5), 442-446. <a href="https://doi.org/10.1257/aer.p20151000">doi.org/10.1257/aer.p20151000</a></p>
+  <p class="lede">Private equity funds buy companies, run them for a few years and sell them again. Critics say they only chase quick profits. This study asks a simpler question: are the firms they own actually better run? We rebuilt the analysis from the authors' data and added a test of our own.</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-value" data-v="counts.interviews" data-f="int"></span><span class="stat-label">interviews</span></div>
+    <div class="stat"><span class="stat-value" data-v="counts.firms" data-f="int"></span><span class="stat-label">firms</span></div>
+    <div class="stat"><span class="stat-value" data-v="counts.countries" data-f="int"></span><span class="stat-label">countries</span></div>
+    <div class="stat"><span class="stat-value"><span data-v="counts.year_min" data-f="year"></span> to <span data-v="counts.year_max" data-f="year"></span></span><span class="stat-label">survey years</span></div>
+  </div>
+</header>
+
+<section class="summary prose" id="summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">The short answer</h2>
+  <div class="tiles">
+    <div class="tile">
+      <div class="tile-value">+<span data-v="ext.B0.gap"></span></div>
+      <div class="tile-label">PE lead in management score after comparing similar firms (in standard deviations)</div>
+    </div>
+    <div class="tile">
+      <div class="tile-value"><span data-v="ext.A2.gap"></span></div>
+      <div class="tile-label">PE lead when the same firm is compared with itself over time</div>
+    </div>
+    <div class="tile">
+      <div class="tile-value"><span data-v="counts.pe_switches" data-f="int"></span></div>
+      <div class="tile-label">firms recorded as changing PE status, the only ones that inform the second number</div>
+    </div>
+  </div>
+  <p><strong>The question.</strong> Do firms owned by private equity (PE) funds use better management practices, such as tracking performance, setting clear targets and rewarding good work, than firms with other owners?</p>
+  <p><strong>The data.</strong> Researchers interviewed managers <span data-v="counts.interviews" data-f="int"></span> times in <span data-v="counts.firms" data-f="int"></span> firms across <span data-v="counts.countries" data-f="int"></span> countries between <span data-v="counts.year_min" data-f="year"></span> and <span data-v="counts.year_max" data-f="year"></span>. Each firm gets a management score from 1 (worst) to 5 (best).</p>
+  <p><strong>What we found.</strong></p>
+  <ul>
+    <li>PE-owned firms are among the best managed. Among similar firms (same country, industry, size and age), they lead by <span data-v="ext.B0.gap"></span> standard deviations. A standard deviation is the typical distance between one firm's score and the average.</li>
+    <li>When we follow the same firms over time, the lead shrinks to about zero (<span data-v="ext.A2.gap"></span>). That suggests PE funds mostly <em>pick</em> firms that are already well run, rather than <em>making</em> them better.</li>
+    <li>That second estimate is imprecise: it rests on only <span data-v="counts.pe_switches" data-f="int"></span> firms, so it cannot rule out a real PE effect either.</li>
+  </ul>
+</section>
+
+<section id="owners" aria-labelledby="s1-h">
+  <div class="prose">
+    <p class="eyebrow">Section 1</p>
+    <h2 id="s1-h">Who runs the best-managed firms?</h2>
+    <aside class="keybox"><span class="keybox-label">Key takeaway</span>PE firms are among the best managed, but part of their lead comes from the countries and industries they operate in.</aside>
+    <p>Average management score by type of owner. Some countries and industries are better managed than others, and owners are not spread evenly across them. Switch to <b>Adjusted</b> to compare owners as if every group had the same mix of countries and industries.</p>
+  </div>
+  <figure class="figure wide">
+    <figcaption><span class="fig-num">Figure 1.</span> Average management score (1 to 5) by owner type</figcaption>
+    <div class="controls" role="group" aria-label="Which averages to show">
+      <button class="seg" data-fig2="raw" aria-pressed="true">Raw</button>
+      <button class="seg" data-fig2="adjusted" aria-pressed="false">Adjusted</button>
+      <button class="seg" data-fig2="both" aria-pressed="false">Both</button>
+    </div>
+    <div class="legend" id="fig2-legend"></div>
+    <div id="fig2" class="chart"></div>
+    <p class="fig-notes"><b>Notes:</b> Private equity in blue, other owner types in grey. Firms with owner type "Other" are left out. Hover or tap a row for details. Replicates Figure 2 of Bloom et al. (2015).</p>
+  </figure>
+  <div class="prose">
+    <p class="reading" id="fig2-text"></p>
+    <details class="table-view">
+      <summary>Show the data for Figure 1 as a table</summary>
+      <div class="table-wrap"><table id="fig2-table"></table></div>
+    </details>
+
+    <h3>How spread out are the scores?</h3>
+    <p>Averages hide a lot. The curves show how common each score is within each group: the higher the curve, the more firms have that score. Tick the boxes to compare groups.</p>
+  </div>
+  <figure class="figure wide">
+    <figcaption><span class="fig-num">Figure 2.</span> Distribution of management scores (density)</figcaption>
+    <div class="legend" id="fig1-legend"></div>
+    <div id="fig1" class="chart"></div>
+    <p class="fig-notes"><b>Notes:</b> Average score: PE firms <span data-v="fig1.mean_pe" data-f="2"></span>, all other firms <span data-v="fig1.mean_other" data-f="2"></span>. Replicates Figure 1 of Bloom et al. (2015).</p>
+  </figure>
+</section>
+
+<section id="regression" aria-labelledby="s2-h">
+  <div class="prose">
+    <p class="eyebrow">Section 2</p>
+    <h2 id="s2-h">How much of the PE lead survives a fair comparison?</h2>
+    <aside class="keybox"><span class="keybox-label">Key takeaway</span>The more differences between firms we account for, the smaller most gaps become, but PE stays ahead of most owner types.</aside>
+    <p>A regression compares PE firms with each other owner type while holding other things fixed. Each number is how far that group scores <b>below (negative) or above (positive) PE firms</b>, in standard deviations. The number in brackets is the standard error, a measure of uncertainty: a coefficient more than about twice its standard error is unlikely to be chance. Choose how many differences between firms to account for:</p>
+  </div>
+  <figure class="figure wide">
+    <figcaption><span class="fig-num">Table 1.</span> Management score by owner type, compared with private equity</figcaption>
+    <div class="controls" role="group" aria-label="Which specification to highlight">
+      <button class="seg" data-t2="0" aria-pressed="false">1. No controls</button>
+      <button class="seg" data-t2="1" aria-pressed="false">2. + Country and industry</button>
+      <button class="seg" data-t2="2" aria-pressed="true">3. + Firm and survey controls</button>
+    </div>
+    <div class="table-wrap"><table id="t2" class="reg"></table></div>
+    <p class="fig-notes"><b>Notes:</b> Firm controls: number of employees, firm age and share of employees with a degree. Survey controls: who interviewed, how reliable the interview was, how long it took, and the interviewee's tenure and seniority. Standard errors allow for repeated interviews with the same firm (clustered by firm). Replicates Table 2 of Bloom et al. (2015).</p>
+  </figure>
+  <div class="prose">
+    <p class="reading" id="t2-text"></p>
+  </div>
+</section>
+
+<section id="selection" aria-labelledby="s3-h">
+  <div class="prose">
+    <p class="eyebrow">Section 3</p>
+    <h2 id="s3-h">Does private equity improve firms, or just pick good ones?</h2>
+    <aside class="keybox"><span class="keybox-label">Key takeaway</span>Comparing each firm with itself, the PE lead falls from <span data-v="ext.A1.gap"></span> to <span data-v="ext.A2.gap"></span>. This points to selection, but the estimate is too imprecise to rule out a real PE effect.</aside>
+    <p>A PE lead can arise in two ways. PE funds may <b>improve</b> the firms they buy, or they may <b>select</b> firms that were already well run. The paper's comparison cannot tell these apart. Our extension uses the <span data-v="counts.reinterviewed_firms" data-f="int"></span> firms that were interviewed more than once and compares each firm <b>with itself</b>, before and after a change of owner (a "firm fixed effects" regression). Anything permanent about a firm, including "PE funds chose it because it was good", then drops out.</p>
+  </div>
+  <figure class="figure wide">
+    <figcaption><span class="fig-num">Figure 3.</span> PE lead in management score (standard deviations), with 95% confidence intervals</figcaption>
+    <div class="controls" role="group" aria-label="Which estimates to show">
+      <button class="seg" data-ext="A" aria-pressed="true">Same firm over time</button>
+      <button class="seg" data-ext="B" aria-pressed="false">Robustness of the paper's result</button>
+      <button class="seg" data-ext="all" aria-pressed="false">All estimates</button>
+    </div>
+    <div id="ext" class="chart"></div>
+    <p class="fig-notes"><b>Notes:</b> Dot: estimate. Line: 95% confidence interval, the range of values the data are consistent with. If a line crosses zero, we cannot rule out no difference. Robustness rows repeat the paper's comparison of PE with all other firms (controls as in column 3 of Table 1) on different samples. Firm controls are dropped in one row because firm size may itself be a result of good management.</p>
+  </figure>
+  <div class="prose">
+    <div class="callout">
+      <p><strong>Read with care.</strong> Of <span data-v="counts.reinterviewed_firms" data-f="int"></span> re-interviewed firms, only <span data-v="counts.pe_switches" data-f="int"></span> are recorded as changing PE status (<span data-v="counts.into_pe" data-f="int"></span> into PE, <span data-v="counts.out_of_pe" data-f="int"></span> out of PE). So the same-firm estimate (<span data-v="ext.A2.gap"></span>, standard error <span data-v="ext.A2.se"></span>) is imprecise. Errors in recorded ownership also pull it toward zero: <span data-v="counts.share_ownership_type_changes" data-f="pct1"></span> of re-interviewed firms report a different owner type across interviews, and some of those changes are likely reporting mistakes. The evidence points to selection, but it does not prove that PE never improves firms.</p>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="prose" aria-labelledby="s4-h">
+  <p class="eyebrow">Section 4</p>
+  <h2 id="s4-h">Test yourself: three exam questions</h2>
+  <aside class="keybox"><span class="keybox-label">Key takeaway</span>Three questions of rising difficulty, on omitted variables, identification and measurement error. Try each one first, then open the worked answer.</aside>
+
+  <article class="question">
+    <h3><span class="q-num">Question 1</span> Warm-up: Is size flattering PE?</h3>
+    <p>Column 1 of Table 1 compares owner types without any controls, so its coefficients are minus the PE gap. Against founder-owned firms, the column 1 PE gap is <span data-v="t2.0.b.0" data-f="abs3"></span>. Suppose the true model includes firm size (log employment), but column 1 leaves it out. Use the omitted variable bias formula, bias = β<sub>size</sub> × δ, to find the sign and size of the bias in this PE gap. What other numbers on this page support your answer, and is controlling for size clearly the right thing to do?</p>
+    <details>
+      <summary>Show worked answer</summary>
+      <div class="answer">
+        <p>We use the <span data-v="ovb.N" data-f="int"></span> firms that report their size, so both regressions run on the same sample.</p>
+        <ul>
+          <li><b>β<sub>size</sub> = <span data-v="ovb.beta_size"></span>.</b> Add log employment to the column 1 regression: a firm with one more unit of log employment scores <span data-v="ovb.beta_size"></span> standard deviations higher. Bigger firms are better managed.</li>
+          <li><b>δ = <span data-v="ovb.delta"></span>.</b> Regress log employment on the owner dummies: PE firms are on average <span data-v="ovb.delta"></span> log points larger than founder-owned firms.</li>
+          <li><b>Bias = <span data-v="ovb.beta_size"></span> × <span data-v="ovb.delta"></span> = <span data-v="ovb.bias"></span>.</b> Both terms are positive, so the bias is positive: leaving out size makes PE look better. On this sample the PE gap over founder-owned firms is <span data-v="ovb.gap_short"></span> without size and <span data-v="ovb.gap_long"></span> with it, a difference of exactly the bias.</li>
+          <li>The sign depends on the comparison group. PE firms are <em>smaller</em> than firms owned by dispersed shareholders (δ = <span data-v="ovb.delta_dispersed"></span>), so against that group, leaving out size understates the PE gap.</li>
+        </ul>
+        <p><b>Evidence on the page.</b></p>
+        <ul>
+          <li>The PE gap over founder-owned firms shrinks from <span data-v="t2.0.b.0" data-f="abs3"></span> (column 1) to <span data-v="t2.2.b.0" data-f="abs3"></span> (column 3). Column 3 adds country, industry and survey controls as well as size, so this is not the effect of size alone.</li>
+          <li>The robustness row "Without firm controls" in Figure 3 drops all firm controls at once: log employment, log firm age, log share of employees with a degree, and their missing-value dummies. The PE gap over all other firms is <span data-v="ext.B3.gap"></span> without them and <span data-v="ext.B0.gap"></span> with them.</li>
+        </ul>
+        <p><b>Bad control.</b> Size may itself be an outcome of good management. If PE improves management and firms grow as a result, controlling for size removes part of the PE effect and understates it. In that case the column 3 gap is a lower bound on the PE effect.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="question">
+    <h3><span class="q-num">Question 2</span> Medium: Treatment or selection?</h3>
+    <p>On firms interviewed more than once, the pooled regression gives a PE gap of <span data-v="ext.A1.gap"></span>. Adding firm fixed effects gives <span data-v="ext.A2.gap"></span>. Explain what firm fixed effects remove. Name one reason why even the fixed effects estimate might not be the causal effect of PE ownership.</p>
+    <details>
+      <summary>Show worked answer</summary>
+      <div class="answer">
+        <ul>
+          <li><b>What fixed effects remove.</b> They compare the same firm with and without PE ownership. Every firm trait that does not change over time drops out, including "PE funds choose firms that were already well run".</li>
+          <li><b>What the drop means.</b> The gap falls from <span data-v="ext.A1.gap"></span> to about zero (<span data-v="ext.A2.gap"></span>). Much of the pooled gap looks like selection, not improvement.</li>
+          <li><b>What fixed effects still assume.</b> The timing of a PE purchase or sale must be unrelated to changes in management quality over time. This fails, for example, if funds buy firms just before a planned reorganisation (bias upward), or buy firms in a temporary slump that would have recovered anyway (also upward, through mean reversion).</li>
+          <li><b>The direction split.</b> Firms moving into PE: <span data-v="ext.A3a.gap"></span> (p = <span data-v="ext.A3a.p"></span>). Firms moving out of PE: <span data-v="ext.A3b.gap"></span> (p = <span data-v="ext.A3b.p"></span>). The signs are opposite and neither is statistically significant, so the split is mostly noise and does not settle the question.</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="question">
+    <h3><span class="q-num">Question 3</span> Hard: Can we say PE never improves management?</h3>
+    <p>In <span data-v="counts.share_ownership_type_changes" data-f="pct1"></span> of re-interviewed firms, the reported owner type differs between interviews. Some of that is real change, some is misreporting. Suppose PE status is sometimes recorded wrongly. Does this hurt the pooled estimate or the fixed effects estimate more, and why? Given the fixed effects result of <span data-v="ext.A2.gap"></span> (standard error <span data-v="ext.A2.se"></span>), can we conclude that PE never improves management?</p>
+    <details>
+      <summary>Show worked answer</summary>
+      <div class="answer">
+        <ul>
+          <li><b>Why fixed effects suffer more.</b> Random errors in a regressor bias its coefficient toward zero (attenuation). Fixed effects use only changes within a firm. Only <span data-v="counts.pe_switches" data-f="int"></span> firms are recorded as switching, and some of these may be reporting errors, so false switches can make up a large share of the variation fixed effects rely on. The signal to noise ratio is much worse than in the pooled regression, which also uses the stable differences between firms. Fixed effects are therefore pulled toward zero more strongly.</li>
+          <li><b>What we can conclude.</b> The 95% confidence interval runs from <span data-v="ext.A2.ci_low" data-f="2"></span> to <span data-v="ext.A2.ci_high" data-f="2"></span>. It includes zero, but it also includes the pooled estimate of <span data-v="ext.A1.gap"></span>. The data cannot tell "no effect" apart from "an effect as large as the pooled gap".</li>
+          <li>So we cannot claim PE never helps. The honest conclusion: selection explains much of the raw gap, and the evidence for a causal PE effect is weak and imprecise.</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+</section>
+
+<footer id="sources" class="prose">
+  <h2>Sources and how this site was made</h2>
+  <p><b>Paper.</b> Bloom, N., Sadun, R. and Van Reenen, J. (2015). "Do Private Equity Owned Firms Have Better Management Practices?" <i>American Economic Review: Papers &amp; Proceedings</i>, 105(5), 442-446. <a href="https://doi.org/10.1257/aer.p20151000">doi.org/10.1257/aer.p20151000</a></p>
+  <p><b>Data.</b> Authors' replication package, openICPSR project 113354, <a href="https://doi.org/10.3886/E113354V1">doi.org/10.3886/E113354V1</a>. Data licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p><b>Code.</b> Our replication package and the code for this site: <a href="https://github.com/jakubkyr/pe-management-replication">github.com/jakubkyr/pe-management-replication</a></p>
+  <p><b>How it was made.</b> This site was built with AI assistance. Every number on it comes from our R code: <code>website/export_data.R</code> reruns the regressions of <code>code/ps3_analysis.R</code> and reads its extension results, then writes the file this page loads. No number is typed by hand.</p>
+  <p class="small">Problem Set 4, Empirical Methods, University of Zurich, HS 2026.</p>
+</footer>
+
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
