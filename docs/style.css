@@ -73,6 +73,20 @@ section { padding-top: 56px; }
 .stat-value { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1.15; color: var(--pe); font-variant-numeric: lining-nums tabular-nums; }
 .stat-label { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
 
+.byline { font-size: 1rem; font-weight: 500; color: var(--ink); margin: -0.4em 0 1em; }
+.tag {
+  display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 3px;
+  border: 1px solid var(--axis); color: var(--ink-2); background: var(--surface);
+  font-size: 0.68rem; letter-spacing: 0.08em; vertical-align: 1px;
+}
+.tag-ext { border-color: var(--pe); background: var(--pe); color: #fff; }
+
+/* What we did */
+.did { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 28px 10px; margin-top: 20px; }
+.did h2 { font-size: 1.35rem; margin: 0.2em 0 0.3em; }
+.did ul { padding-left: 1.2em; margin: 0.4em 0; }
+.did li { margin: 0.4em 0; }
+
 /* Summary */
 .summary { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--pe); border-radius: 4px; padding: 20px 28px 18px; margin-top: 40px; }
 .summary h2 { margin-top: 0; }
@@ -201,6 +215,8 @@ footer h2 { font-size: 1.35rem; margin-top: 1em; }
   .stat-value { font-size: 1.35rem; }
   section { padding-top: 40px; }
   .summary { padding: 14px 16px; }
+  .did { padding: 12px 16px 8px; }
+  .badge { line-height: 1.5; }
   .tiles { grid-template-columns: 1fr; }
   .tile { display: flex; align-items: center; gap: 14px; }
   .tile-value { min-width: 4.2em; font-size: 1.6rem; }

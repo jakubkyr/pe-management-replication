@@ -2,6 +2,8 @@
 
 Replication package for our Problem Set 3 report in Empirical Methods (University of Zurich, HS 2026).
 
+**Authors:** Jakub Kýr, Andrew Arthur, Ziying Shao and Adrian Cazar Rubio
+
 **Paper:** Bloom, N., Sadun, R. and Van Reenen, J. (2015). "Do Private Equity Owned Firms Have Better Management Practices?" *American Economic Review: Papers & Proceedings*, 105(5), 442-446. https://doi.org/10.1257/aer.p20151000
 
 **Original replication package (authors):** openICPSR project 113354, https://doi.org/10.3886/E113354V1
