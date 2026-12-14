@@ -5,7 +5,7 @@
   var D = window.SITE_DATA;
   var ext = {};
   D.extension.forEach(function (r) { ext[r.id] = r; });
-  var V = { ext: ext, counts: D.counts, ovb: D.ovb, t2: D.table2.cols, fig1: D.fig1 };
+  var V = { ext: ext, counts: D.counts, ovb: D.ovb, t2: D.table2.cols, t3: D.table3, fig1: D.fig1 };
   var MINUS = "−";
   var NS = "http://www.w3.org/2000/svg";
 
@@ -453,6 +453,32 @@
     });
   });
 
+
+  // =====================================================================
+  // Table 2 on the site (Table 3 of the paper): PE lead by area of management
+  // =====================================================================
+  function drawT3() {
+    var T3 = D.table3;
+    var t = document.getElementById("t3");
+    var hr = t.createTHead().insertRow();
+    ["Area of management", "PE lead", "p\u2011value", "Interviews (N)"].forEach(function (h) {
+      var th = document.createElement("th"); th.textContent = h; hr.appendChild(th);
+    });
+    var tb = t.createTBody();
+    T3.rows.forEach(function (name, i) {
+      var tr = tb.insertRow();
+      tr.insertCell().textContent = name;
+      var td = tr.insertCell();
+      td.appendChild(document.createTextNode(num(T3.b[i], 3)));
+      var se = document.createElement("span");
+      se.className = "se";
+      se.textContent = "(" + T3.se[i].toFixed(3) + ")";
+      td.appendChild(se);
+      tr.insertCell().textContent = T3.p[i].toFixed(3);
+      tr.insertCell().textContent = T3.N[i].toLocaleString("en-US");
+    });
+  }
+  drawT3();
 
   // ---------- sticky navigation: mark the section in view ----------
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".topnav a[href^='#']:not(.brand)"));

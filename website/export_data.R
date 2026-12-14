@@ -151,9 +151,34 @@ ext$id <- sub(" .*", "", ext$label)
 ext$label <- sub("^\\S+ ", "", ext$label)
 
 # ---------------------------------------------------------------
+# Table 3 of the paper: PE vs all other firms, by area of management
+# (same specifications as code/ps3_analysis.R: Table 2 column 3 controls;
+#  the two decentralisation outcomes also control for zcount)
+# ---------------------------------------------------------------
+controls <- paste("cty + sic + lemp_firm + lemp_firmm + lfirmage + lfirmagem + ldegree_t + ldegree_tm +",
+                  "analyst + reliability + reliability_miss + i_comptenure + i_comptenure_miss +",
+                  "i_seniority + i_seniority_miss + duration + duration_miss")
+t3_spec <- c(paste("zallops     ~ o_pe +", controls),
+             paste("ztargets    ~ o_pe +", controls),
+             paste("zpeople     ~ o_pe +", controls),
+             paste("zorg_inputs ~ o_pe + zcount +", controls),
+             paste("zorg_demand ~ o_pe + zcount +", controls))
+t3_label <- c("Operations and monitoring", "Targets", "People (incentives)",
+              "Decentralisation: hiring and investment", "Decentralisation: sales and products")
+t3_models <- lapply(t3_spec, function(f) lm(as.formula(f), data = d))
+table3 <- lapply(t3_models, function(m) {
+  ct <- clustered(m)
+  list(b = round(ct["o_pe", 1], 3), se = round(ct["o_pe", 2], 3),
+       p = round(ct["o_pe", 4], 3), N = nobs(m))
+})
+table3 <- list(rows = t3_label,
+               b  = sapply(table3, `[[`, "b"),  se = sapply(table3, `[[`, "se"),
+               p  = sapply(table3, `[[`, "p"),  N  = sapply(table3, `[[`, "N"))
+
+# ---------------------------------------------------------------
 # Write the site data and the check list
 # ---------------------------------------------------------------
-site <- list(table2 = list(rows = own_label, cols = table2),
+site <- list(table2 = list(rows = own_label, cols = table2), table3 = table3,
              fig1 = fig1, fig2 = fig2, counts = counts, ovb = ovb,
              extension = ext)
 dir.create("../docs", showWarnings = FALSE)
@@ -175,6 +200,9 @@ for (i in seq_along(fig2$group)) cat(sprintf("%-28s %.2f / %.2f (%d)\n",
 cat("\nFigure 1 means: PE", fig1$mean_pe, "| all except PE", fig1$mean_other, "\n\n")
 cat("Counts\n")
 for (k in names(counts)) cat(k, counts[[k]], "\n")
+cat("\nTable 3 of the paper: PE coefficient (b, se, p, N), firm-clustered SE\n")
+for (i in seq_along(table3$rows)) cat(sprintf("%-42s %.3f %.3f %.3f %d\n",
+  table3$rows[i], table3$b[i], table3$se[i], table3$p[i], table3$N[i]))
 cat("\nOVB from firm size, PE gap vs founder-run firms (firms reporting size)\n")
 for (k in names(ovb)) cat(k, ovb[[k]], "\n")
 cat("\nExtension and robustness (from code/extension_results.csv)\n")

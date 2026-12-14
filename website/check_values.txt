@@ -35,6 +35,13 @@ into_pe 82
 out_of_pe 42 
 share_ownership_type_changes 37.2 
 
+Table 3 of the paper: PE coefficient (b, se, p, N), firm-clustered SE
+Operations and monitoring                  0.149 0.037 0.000 15038
+Targets                                    0.094 0.037 0.011 15037
+People (incentives)                        0.031 0.043 0.470 15038
+Decentralisation: hiring and investment    -0.020 0.037 0.593 11598
+Decentralisation: sales and products       0.111 0.058 0.053 11598
+
 OVB from firm size, PE gap vs founder-run firms (firms reporting size)
 N 15010 
 beta_size 0.232 

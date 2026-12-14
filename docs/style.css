@@ -224,5 +224,7 @@ footer h2 { font-size: 1.35rem; margin-top: 1em; }
   .figure { padding: 14px 12px 10px; margin-left: -4px; margin-right: -4px; }
   th, td { padding: 6px 6px; }
   .reg td:first-child { min-width: 115px; }
+  #t3 td:first-child { min-width: 0; }
+  #t3 th, #t3 td { padding: 6px 4px; }
   .question { padding: 4px 16px 14px; }
 }
