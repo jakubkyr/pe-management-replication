@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Are private equity owners better managers?</title>
+<title>Are private equity-owned firms better managed?</title>
 <meta name="description" content="An interactive replication of Bloom, Sadun and Van Reenen (2015), Do Private Equity Owned Firms Have Better Management Practices?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
 
 <header class="titleblock">
   <p class="badge">Replication project · Empirical Methods · University of Zurich · 2026</p>
-  <h1>Are private equity owners better managers?</h1>
+  <h1>Are private equity-owned firms better managed?</h1>
   <p class="subtitle">An interactive replication of Bloom, Sadun and Van Reenen</p>
   <p class="byline">Jakub Kyr, Andrew Arthur, Ziying Shao and Adrian Cazar Rubio</p>
   <p class="citation">Bloom, N., Sadun, R. and Van Reenen, J. (2015). "Do Private Equity Owned Firms Have Better Management Practices?" <i>American Economic Review: Papers &amp; Proceedings</i>, 105(5), 442-446. <a href="https://doi.org/10.1257/aer.p20151000">doi.org/10.1257/aer.p20151000</a></p>
@@ -151,7 +151,7 @@
     <p class="eyebrow">Section 3 <span class="tag tag-ext">Our extension</span></p>
     <h2 id="s3-h">Does private equity improve firms, or just pick good ones?</h2>
     <aside class="keybox"><span class="keybox-label">Key takeaway</span>Comparing each firm with itself, the PE lead falls from <span data-v="ext.A1.gap"></span> to <span data-v="ext.A2.gap"></span>. This points to selection, but the estimate is too imprecise to rule out a real PE effect.</aside>
-    <p>A PE lead can arise in two ways. PE funds may <b>improve</b> the firms they buy, or they may <b>select</b> firms that were already well run. The paper's comparison cannot tell these apart. Our extension uses the <span data-v="counts.reinterviewed_firms" data-f="int"></span> firms that were interviewed more than once and compares each firm <b>with itself</b>, before and after a change of owner (a "firm fixed effects" regression). Anything permanent about a firm, including "PE funds chose it because it was good", then drops out.</p>
+    <p>A PE lead can arise in two ways. PE funds may <b>improve</b> the firms they buy, or they may <b>select</b> firms that were already well run. The paper's comparison cannot tell these apart. Our extension uses the <span data-v="counts.reinterviewed_firms" data-f="int"></span> firms that were interviewed more than once and compares each firm <b>with itself</b>, before and after a change of owner (a "firm fixed effects" regression). Anything permanent about a firm, including "PE funds chose it because it was good", then drops out. Fixed effects remove only what is permanent about a firm; anything that changes over time and drives both a PE deal and management quality would still bias the estimate.</p>
   </div>
   <figure class="figure wide">
     <figcaption><span class="fig-num">Figure 3.</span> PE lead in management score (standard deviations), with 95% confidence intervals</figcaption>
@@ -221,7 +221,7 @@
       <summary>Show worked answer</summary>
       <div class="answer">
         <ul>
-          <li><b>Why fixed effects suffer more.</b> Random errors in a regressor bias its coefficient toward zero (attenuation). Fixed effects use only changes within a firm. Only <span data-v="counts.pe_switches" data-f="int"></span> firms are recorded as switching, and some of these may be reporting errors, so false switches can make up a large share of the variation fixed effects rely on. The signal to noise ratio is much worse than in the pooled regression, which also uses the stable differences between firms. Fixed effects are therefore pulled toward zero more strongly.</li>
+          <li><b>Why fixed effects suffer more.</b> Random errors in a regressor bias its coefficient toward zero (attenuation). This holds when misreporting is unrelated to management quality. Because PE status is a yes/no variable, the error cannot be fully random (a firm recorded as PE can only be wrongly recorded in one direction), so the attenuation result is a good approximation rather than exact. Fixed effects use only changes within a firm. Only <span data-v="counts.pe_switches" data-f="int"></span> firms are recorded as switching, and some of these may be reporting errors, so false switches can make up a large share of the variation fixed effects rely on. The signal to noise ratio is much worse than in the pooled regression, which also uses the stable differences between firms. Fixed effects are therefore pulled toward zero more strongly.</li>
           <li><b>What we can conclude.</b> The 95% confidence interval runs from <span data-v="ext.A2.ci_low" data-f="2"></span> to <span data-v="ext.A2.ci_high" data-f="2"></span>. It includes zero, but it also includes the pooled estimate of <span data-v="ext.A1.gap"></span>. The data cannot tell "no effect" apart from "an effect as large as the pooled gap".</li>
           <li>So we cannot claim PE never helps. The honest conclusion: selection explains much of the raw gap, and the evidence for a causal PE effect is weak and imprecise.</li>
         </ul>
